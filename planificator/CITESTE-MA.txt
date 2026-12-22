@@ -22,6 +22,46 @@ DESIGN ȘI MOD ZI / NOAPTE
   Ambele țin cont de filtrul din dreapta sus: Ale mele / Echipele mele / Toate.
 
 FUNCȚII NOI (versiunea aceasta)
+- Proiecte: fiecare card are jos butoanele Editează / Arhivează / Șterge. La „Arhivează” se deschide o fereastră
+  în care alegi dacă se arhivează și taskurile proiectului (bifat implicit). Când restaurezi proiectul,
+  revin automat și taskurile arhivate odată cu el. Butonul „Arhivă” din antetul paginii duce în secțiunea Arhivă.
+- Arhivă (meniul din stânga): tot ce a fost arhivat, într-un singur loc — proiecte, taskuri (inclusiv subtaskuri),
+  evenimente (taskurile al căror tip este „Eveniment”) și documentele din Instrumente utile.
+  Sus: câte elemente sunt din fiecare fel (click filtrează). File: Toate / Proiecte / Taskuri / Evenimente / Documente,
+  căutare, filtru pe echipă, ordine (arhivate recent, cele mai vechi, alfabetic). Elementele sunt grupate:
+  Azi, Săptămâna aceasta, Luna aceasta, Mai vechi. Fiecare arată cine l-a arhivat și când.
+  Pe fiecare: Restaurează, Deschide (taskuri/evenimente) și Șterge definitiv (cu confirmare).
+  Poți bifa mai multe și le restaurezi sau le ștergi împreună.
+  Elementele arhivate înainte de această versiune apar cu „dată necunoscută”.
+- Instrumente utile (meniul din stânga): aplicații de lucru integrate în planificator. Primul este Project Studio 4
+  (editor vizual: prezentări, planuri de proiect, diagrame, infografice, social media; export PNG/PDF/PPTX).
+  · „Document nou” deschide editorul pe tot ecranul. „Salvează în folderul comun” (sau Ctrl+S) îl salvează pentru
+    toată echipa; apare la „Documente în folderul comun”. Click pe document îl redeschide.
+  · Dacă închizi cu modificări nesalvate, aplicația întreabă. Dacă un coleg a salvat între timp același document,
+    aplicația te avertizează înainte să-i suprascrii versiunea.
+  · Documentele se pot redenumi, arhiva (merg în Arhivă) sau șterge. Arhivarea/ștergerea: cine l-a creat,
+    liderii de echipă sau echipa Internațional. Fișierele stau în folderul comun, în instrumente/project-studio/.
+  · „Fișiere (5)” descarcă kitul original: Project_Studio.html (editorul, separat), server.js, START_LAN.bat/.sh, README.md.
+  · Colaborare în timp real (cursori, prezență, aceeași cameră): pornește serverul pe un calculator din rețea
+    (Node.js 18+, START_LAN), apoi la „Colaborare live (server LAN)” → „Setează adresa” (ex. http://server:8080/).
+    Butonul „Deschide” deschide editorul de pe server într-o filă nouă. Fără server, editorul merge normal,
+    iar salvarea se face în folderul comun.
+
+INSTRUMENTE UTILE — CUM SE ADAUGĂ UN INSTRUMENT NOU (pentru cine întreține fișierul)
+- Instrumentele sunt înregistrate în index.html, în blocul <script id="pl-tools-registry"> (imediat după <body>).
+  Fiecare instrument este un apel window.__plTools.push({...}) cu:
+    id         – nume scurt, litere mici/cifre/cratimă (ex. "calculator-buget"); devine și subfolderul instrumente/<id>/
+    title, version, category, emoji, color, tagline, features[] – ce se afișează pe card
+    html       – aplicația HTML autonomă (un singur fișier), ca text; rulează în fereastra ei, pe tot ecranul
+    files[]    – opțional, fișiere descărcabile: {name, type, desc, text}
+    live       – opțional, adresa unui server LAN: {label, placeholder, hint}
+    doc        – opțional, dacă aplicația își poate da/primi documentul (ca window.ProjectStudio):
+                 {ready(w), get(w), load(w, doc), seed(doc), title(doc), setTitle(doc, t), pages(doc)}
+                 Cu „doc” apare lista „Documente în folderul comun” și butonul de salvare.
+  Fără „doc”, instrumentul doar se deschide (fără salvare în folderul comun).
+- În text, caracterul „<” se scrie \u003c, ca blocul să nu se închidă din greșeală.
+
+FUNCȚII NOI (versiunea 2)
 - Proiecte: buton „Proiect nou”; pe fiecare card ✏️ Editează (nume, descriere, echipă, perioadă, culoare,
   link folder), arhivare și 🗑️ Șterge. La ștergere alegi: păstrezi taskurile (rămân la „Fără proiect”)
   sau le ștergi împreună cu proiectul. Dacă muți proiectul în altă echipă, taskurile se mută cu el.
