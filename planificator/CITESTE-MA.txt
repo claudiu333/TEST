@@ -46,6 +46,13 @@ FUNCȚII NOI (versiunea aceasta)
     (Node.js 18+, START_LAN), apoi la „Colaborare live (server LAN)” → „Setează adresa” (ex. http://server:8080/).
     Butonul „Deschide” deschide editorul de pe server într-o filă nouă. Fără server, editorul merge normal,
     iar salvarea se face în folderul comun.
+- Instrumente utile → Editor PDF: editează text existent, adaugă text, note, desene, linii, săgeți, chenare,
+  evidențieri, imagini; acoperă sau redactează definitiv zone; adaugă/șterge pagini; caută în PDF.
+  · „Deschide editorul”, apoi „Deschide PDF” (sau trage fișierul în pagină).
+  · „Salvează în folderul comun” (Ctrl+S) salvează PDF-ul cu modificările aplicate, în instrumente/editor-pdf/.
+    Îl redeschizi din listă și îl poți modifica mai departe; elementele adăugate anterior sunt deja „lipite” în pagină.
+  · „Descarcă PDF” (din editor) salvează o copie pe calculatorul tău.
+  · Funcționează fără internet: bibliotecile pdf.js și pdf-lib sunt incluse în index.html (licențele, la „Fișiere”).
 
 INSTRUMENTE UTILE — CUM SE ADAUGĂ UN INSTRUMENT NOU (pentru cine întreține fișierul)
 - Instrumentele sunt înregistrate în index.html, în blocul <script id="pl-tools-registry"> (imediat după <body>).
@@ -59,6 +66,10 @@ INSTRUMENTE UTILE — CUM SE ADAUGĂ UN INSTRUMENT NOU (pentru cine întreține 
                  {ready(w), get(w), load(w, doc), seed(doc), title(doc), setTitle(doc, t), pages(doc)}
                  Cu „doc” apare lista „Documente în folderul comun” și butonul de salvare.
   Fără „doc”, instrumentul doar se deschide (fără salvare în folderul comun).
+  Pentru documente binare (ex. PDF), doc are binary:"pdf", iar get(w) întoarce octeții (Uint8Array),
+  load(w, octeți, titlu) îi deschide, state(w) spune dacă s-a modificat ceva, title(w)/pages(w) citesc din editor.
+- Aplicațiile din mai multe fișiere (module, workeri, wasm), ca PDF Studio 2, nu pot rula din index.html deschis
+  ca fișier; au nevoie de un server HTTP sau de o versiune adusă într-un singur fișier.
 - În text, caracterul „<” se scrie \u003c, ca blocul să nu se închidă din greșeală.
 
 FUNCȚII NOI (versiunea 2)
