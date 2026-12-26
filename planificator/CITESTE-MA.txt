@@ -21,7 +21,32 @@ DESIGN ȘI MOD ZI / NOAPTE
   săgețile schimbă săptămâna), iar „Activitate” arată cât s-a finalizat din taskurile cu termen săptămâna aceasta.
   Ambele țin cont de filtrul din dreapta sus: Ale mele / Echipele mele / Toate.
 
-FUNCȚII NOI (versiunea aceasta)
+FUNCȚII NOI (versiunea aceasta) — ARHIVĂ ȘI COȘ DE GUNOI
+- Secțiunea din meniu se numește acum „Arhivă și coș de gunoi”. Sus alegi între cele două:
+  · Arhivă — tot ce a fost arhivat (ca înainte).
+  · Coș de gunoi — tot ce a fost șters, de oricine din echipă, din orice pagină: proiecte, taskuri, subtaskuri,
+    evenimente, comentarii, atașamente, liste de verificare, idei, sfaturi, categorii, concedii, persoane,
+    echipe, tipuri de task, mesaje din chat, documente din Instrumente utile, notițe personale etc.
+- Nimic nu se mai pierde la ștergere: elementul ajunge în coș împreună cu tot ce conținea (de exemplu un proiect
+  cu taskurile, subtaskurile, comentariile, atașamentele și istoricul lor).
+- „Restaurează” pune elementul înapoi exact unde era: în același proiect, aceeași echipă, sub același task părinte,
+  cu aceleași comentarii și fișiere. Se refac și legăturile rupte la ștergere (de exemplu, dacă ștergi un tip de
+  task și îl restaurezi, taskurile își primesc tipul înapoi). Dacă locul lui nu mai există (proiectul a fost șters
+  între timp), taskul revine „Fără proiect” și primești un mesaj; un comentariu al unui task șters se restaurează
+  după ce restaurezi taskul (dacă le bifezi pe amândouă, ordinea se rezolvă singură).
+- După orice ștergere apare jos mesajul „… a fost mutat în coșul de gunoi” cu butonul „Anulează”.
+- În paginile Proiecte, Listă, Concedii, Idei & Tips, Instrumente utile și Administrare există butonul
+  „Șterse recent”: vezi și restaurezi direct de acolo ce s-a șters din pagina respectivă.
+- În coș: file pe tipuri (Proiecte, Taskuri, Evenimente, Idei & Tips, Comentarii și liste, Altele), căutare,
+  filtru „Șterse de …”, grupare pe perioade, „Locul lui” (te duce în pagina de unde a fost șters),
+  selecție multiplă pentru restaurare sau ștergere definitivă.
+- Elementele stau în coș 30 de zile, apoi se șterg automat. Ștergerea definitivă o poate face cine a șters
+  elementul, liderii de echipă și echipa Internațional; „Golește coșul” doar liderii și echipa Internațional.
+  Fișierele (atașamente, PDF-uri, documente Studio) rămân în folderul comun până la ștergerea definitivă.
+- Notițele personale și mesajele din conversațiile private șterse apar în coș doar pentru persoanele implicate.
+- Datele coșului sunt în data/trash/ (câte un fișier pe ștergere), lângă celelalte date.
+
+FUNCȚII NOI (versiunea 4)
 - Proiecte: fiecare card are jos butoanele Editează / Arhivează / Șterge. La „Arhivează” se deschide o fereastră
   în care alegi dacă se arhivează și taskurile proiectului (bifat implicit). Când restaurezi proiectul,
   revin automat și taskurile arhivate odată cu el. Butonul „Arhivă” din antetul paginii duce în secțiunea Arhivă.
@@ -30,7 +55,7 @@ FUNCȚII NOI (versiunea aceasta)
   Sus: câte elemente sunt din fiecare fel (click filtrează). File: Toate / Proiecte / Taskuri / Evenimente / Documente,
   căutare, filtru pe echipă, ordine (arhivate recent, cele mai vechi, alfabetic). Elementele sunt grupate:
   Azi, Săptămâna aceasta, Luna aceasta, Mai vechi. Fiecare arată cine l-a arhivat și când.
-  Pe fiecare: Restaurează, Deschide (taskuri/evenimente) și Șterge definitiv (cu confirmare).
+  Pe fiecare: Restaurează, Deschide (taskuri/evenimente) și Șterge (cu confirmare; ajunge în coșul de gunoi).
   Poți bifa mai multe și le restaurezi sau le ștergi împreună.
   Elementele arhivate înainte de această versiune apar cu „dată necunoscută”.
 - Instrumente utile (meniul din stânga): aplicații de lucru integrate în planificator. Primul este Project Studio 4
