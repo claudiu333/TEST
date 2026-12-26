@@ -1,6 +1,7 @@
 PLANIFICATOR — SPAȚIU COMUN PE FOLDER DE REȚEA (fără server, fără instalare)
 
-1. Copiază index.html într-un folder de pe discul partajat, de exemplu X:\Planificator.
+1. Copiază index.html, atelier-pdf.js și unelte-pdf-ocr.js în același folder de pe discul partajat,
+   de exemplu X:\Planificator (ultimele două sunt pentru Atelier PDF).
    Nu deschide fișierul din Desktop sau din arhiva descărcată: trebuie să fie pe folderul comun.
 2. Deschide index.html cu Google Chrome sau Microsoft Edge (nu cu Firefox).
 3. Prima dată alegi folderul comun („Alege folderul comun”). Toți trebuie să aibă drept de scriere.
@@ -21,7 +22,25 @@ DESIGN ȘI MOD ZI / NOAPTE
   săgețile schimbă săptămâna), iar „Activitate” arată cât s-a finalizat din taskurile cu termen săptămâna aceasta.
   Ambele țin cont de filtrul din dreapta sus: Ale mele / Echipele mele / Toate.
 
-FUNCȚII NOI (versiunea aceasta) — ARHIVĂ ȘI COȘ DE GUNOI
+FUNCȚII NOI (versiunea aceasta) — ATELIER PDF
+- FIȘIERE: pe lângă index.html, în același folder trebuie să stea și atelier-pdf.js și unelte-pdf-ocr.js
+  (sunt în arhivă). Fără ele planificatorul merge normal, doar Atelier PDF spune ce fișier lipsește.
+  Se încarcă doar când deschizi Atelier PDF, așa că planificatorul pornește la fel de repede.
+- Instrumente utile > Atelier PDF > „Deschide Atelier PDF”: atelierul complet, cu toate funcțiile lui —
+  completează și semnează, organizează paginile (rotire, ștergere, inserare, extragere, împărțire), comentarii
+  și evidențieri, editarea textului existent, combinare, creare și export (imagini, Word, text), scanare și OCR
+  (română, engleză), protecție cu parolă, redactare, comprimare, formulare, ștampile, măsurare, comparare.
+  Merge fără internet; PDF-urile nu pleacă nicăieri în afara folderului comun.
+- Poți avea mai multe PDF-uri deschise, în file. „Salvează în folderul comun” (sau Ctrl+S, sau butonul
+  Salvează al atelierului) salvează fila curentă; fiecare filă devine un document separat în lista
+  „Documente în folderul comun”, vizibil pentru toată echipa. „Salvează ca” din atelier descarcă o copie
+  în calculator (Descărcări).
+- Documentele salvate se deschid din listă, se redenumesc, se arhivează (apar în Arhivă) sau se șterg
+  (ajung în coșul de gunoi, de unde se pot restaura).
+- „Filă separată” deschide atelierul în altă filă a browserului, fără salvare în folderul comun.
+- Atelierul urmează modul zi/noapte al planificatorului.
+
+FUNCȚII NOI (versiunea 5) — ARHIVĂ ȘI COȘ DE GUNOI
 - Secțiunea din meniu se numește acum „Arhivă și coș de gunoi”. Sus alegi între cele două:
   · Arhivă — tot ce a fost arhivat (ca înainte).
   · Coș de gunoi — tot ce a fost șters, de oricine din echipă, din orice pagină: proiecte, taskuri, subtaskuri,
@@ -85,6 +104,9 @@ INSTRUMENTE UTILE — CUM SE ADAUGĂ UN INSTRUMENT NOU (pentru cine întreține 
     id         – nume scurt, litere mici/cifre/cratimă (ex. "calculator-buget"); devine și subfolderul instrumente/<id>/
     title, version, category, emoji, color, tagline, features[] – ce se afișează pe card
     html       – aplicația HTML autonomă (un singur fișier), ca text; rulează în fereastra ei, pe tot ecranul
+    htmlFile   – în loc de html, pentru aplicațiile mari: numele unui fișier .js de lângă index.html care face
+                 window.__plToolHtml["<id>"] = "<html…>"; se încarcă doar la deschidere (ex. atelier-pdf.js).
+                 extraFiles[] – alte fișiere de care are nevoie (se afișează pe card).
     files[]    – opțional, fișiere descărcabile: {name, type, desc, text}
     live       – opțional, adresa unui server LAN: {label, placeholder, hint}
     doc        – opțional, dacă aplicația își poate da/primi documentul (ca window.ProjectStudio):
@@ -93,6 +115,9 @@ INSTRUMENTE UTILE — CUM SE ADAUGĂ UN INSTRUMENT NOU (pentru cine întreține 
   Fără „doc”, instrumentul doar se deschide (fără salvare în folderul comun).
   Pentru documente binare (ex. PDF), doc are binary:"pdf", iar get(w) întoarce octeții (Uint8Array),
   load(w, octeți, titlu) îi deschide, state(w) spune dacă s-a modificat ceva, title(w)/pages(w) citesc din editor.
+  Pentru aplicațiile cu mai multe documente în file (ex. Atelier PDF): multi:true, key(w) = fila curentă,
+  dirty(w) = există modificări nesalvate, saved(w, octeți) = marchează fila ca salvată. Planificatorul pune
+  în aplicație window.__plSave(), pe care butonul ei „Salvează” îl poate apela.
 - Aplicațiile din mai multe fișiere (module, workeri, wasm), ca PDF Studio 2, nu pot rula din index.html deschis
   ca fișier; au nevoie de un server HTTP sau de o versiune adusă într-un singur fișier.
 - În text, caracterul „<” se scrie \u003c, ca blocul să nu se închidă din greșeală.
