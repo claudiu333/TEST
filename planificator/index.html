@@ -5350,9 +5350,9 @@ window.__plGames = {"pixel-fox": {"title": "Pixel Fox", "desc": "Platformer în 
     if (!panelEl) return;
     var box = panelEl.querySelector(".pl-relax-box");
     // Un joc pornit rămâne pe ecran: altfel orice reacție a animalului l-ar reporni de la zero.
-    if (panelTab === "games" && playingGame && gameFrame && gameFrame.isConnected && gameFrame.getAttribute("data-game") === playingGame) return;
+    if ((panelTab === "games" || panelTab === "office") && playingGame && gameFrame && gameFrame.isConnected && gameFrame.getAttribute("data-game") === playingGame) return;
     gameFrame = null;
-    box.style.width = panelTab === "games" && playingGame ? "min(1180px,100%)" : "";
+    box.style.width = (panelTab === "games" && playingGame) || panelTab === "office" ? "min(1180px,100%)" : "";
     box.innerHTML = "";
     var head = el("div", "pl-head-row");
     var t = el("div");
@@ -5369,9 +5369,11 @@ window.__plGames = {"pixel-fox": {"title": "Pixel Fox", "desc": "Platformer în 
     var nG = Object.keys(guests).length;
     tabs.appendChild(btn("Vizite" + (nG ? " (" + nG + ")" : ""), function () { panelTab = "visits"; refreshPanel(); }, panelTab === "visits" ? "pl-on" : ""));
     tabs.appendChild(btn("Mini jocuri", function () { panelTab = "games"; playingGame = null; refreshPanel(); }, panelTab === "games" ? "pl-on" : ""));
+    tabs.appendChild(btn("🏢 Aventura la birou", function () { panelTab = "office"; playingGame = "office"; refreshPanel(); }, panelTab === "office" ? "pl-on" : ""));
     tabs.appendChild(btn("Setări", function () { panelTab = "settings"; refreshPanel(); }, panelTab === "settings" ? "pl-on" : ""));
     box.appendChild(tabs);
-    if (panelTab === "games") box.appendChild(gamesView());
+    if (panelTab === "office") box.appendChild(officeView());
+    else if (panelTab === "games") box.appendChild(gamesView());
     else if (panelTab === "acts") box.appendChild(actsView());
     else if (panelTab === "visits") box.appendChild(visitsView());
     else if (panelTab === "settings") box.appendChild(settingsView());
@@ -5472,6 +5474,210 @@ window.__plGames = {"pixel-fox": {"title": "Pixel Fox", "desc": "Platformer în 
     var note = el("div", "pl-muted", pet ? pet.name + " primește XP când termini o partidă." : "Adoptă un animal: primește XP când termini o partidă.");
     note.style.marginTop = "10px";
     box.appendChild(note);
+    return box;
+  }
+  // ---------- Aventura la birou (biroul virtual, cu toți membrii planificatorului) ----------
+  var OFFICE_DIR = ["aventura", "jucatori"];
+  var officeFrame = null, officeTimer = null, officeMine = null, officeDirty = false, officeBusy = false, officeLastWrite = 0;
+  var officeSeen = {}, officeCache = {}, officeData = null, officeDataAt = 0, officeReady = false;
+  var OFFICE_ST = {
+    available: ["🟢", "Disponibil"], focus: ["🎯", "Concentrat (nu deranja)"], blocked: ["🚧", "Blocat (am nevoie de ajutor)"],
+    meeting: ["📅", "În ședință"], remote: ["🏠", "Lucrez de acasă"], field: ["🏃", "Pe teren / deplasare"], training: ["🎓", "La curs / training"],
+    "break": ["🍽️", "În pauză"], vacation: ["🌴", "În concediu"], sick: ["🤒", "Medical / indisponibil"], busy: ["🔴", "Ocupat"], away: ["⚪", "Plecat"],
+    custom: ["💬", "Personalizat"]
+  };
+  function officeDay(d) { var x = d ? new Date(d) : new Date(); return x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2); }
+  function officeDate(iso) { try { return new Date(iso).toLocaleDateString("ro-RO", { day: "numeric", month: "long" }); } catch (e) { return String(iso || ""); } }
+  // Același status ca în feedul „Echipa acum”: concediul din Concedii are prioritate.
+  function officeStatus(m, leave) {
+    if (leave) return { kind: "leave", emoji: "🌴", label: "În concediu" };
+    if (!m.status_kind || m.status_kind === "available" || (m.status_until && new Date(m.status_until) < new Date())) return null;
+    var d = OFFICE_ST[m.status_kind]; if (!d) return null;
+    if (m.status_kind === "custom") return { kind: "custom", emoji: m.status_emoji || "💬", label: m.status_text || "Status personalizat" };
+    return { kind: m.status_kind, emoji: d[0], label: m.status_text ? d[1] + " · " + m.status_text : d[1] };
+  }
+  function officeLoad() {
+    var sel = function (t) { return q({ table: t, action: "select" }).catch(function () { return []; }); };
+    return Promise.all([sel("members"), sel("teams"), sel("team_members"), sel("tasks"), sel("leaves"), sel("people"), sel("pets")]).then(function (r) {
+      var mem = r[0].filter(function (m) { return m.id !== SHARED && m.full_name; }), teams = r[1], tm = r[2], tasks = r[3], leaves = r[4], people = r[5], petRows = r[6];
+      var teamById = {}; teams.forEach(function (t) { teamById[t.id] = t; });
+      var size = {}; tm.forEach(function (x) { size[x.team_id] = (size[x.team_id] || 0) + 1; });
+      var tOrder = teams.slice().sort(function (a, b) { return (size[b.id] || 0) - (size[a.id] || 0) || String(a.name).localeCompare(String(b.name), "ro"); }).map(function (t) { return t.id; });
+      var teamsOf = {};
+      tm.forEach(function (x) { var t = teamById[x.team_id]; if (t && t.id !== SHARED) (teamsOf[x.member_id] = teamsOf[x.member_id] || []).push(t); });
+      Object.keys(teamsOf).forEach(function (id) { teamsOf[id].sort(function (a, b) { return tOrder.indexOf(a.id) - tOrder.indexOf(b.id); }); });
+      var today = officeDay(), personMember = {};
+      people.forEach(function (p) { if (p.member_id) personMember[p.id] = p.member_id; });
+      var onLeave = {};
+      leaves.forEach(function (l) {
+        var mid = personMember[l.person_id]; if (!mid) return;
+        if (String(l.start_date || "").slice(0, 10) <= today && String(l.end_date || "").slice(0, 10) >= today) onLeave[mid] = l;
+      });
+      var live = tasks.filter(function (t) { return !t.archived && !t.parent_id && t.status !== "done"; });
+      var nameOf = {}; mem.forEach(function (m) { nameOf[m.id] = m.full_name; });
+      var list = mem.map(function (m) {
+        var mine = live.filter(function (t) { return t.assignee_id === m.id || (t.collaborator_ids || []).indexOf(m.id) >= 0; });
+        var act = mine.filter(function (t) { return t.status === "in_progress" && t.assignee_id === m.id; })[0];
+        var lv = onLeave[m.id], st = officeStatus(m, lv);
+        var until = lv ? "până pe " + officeDate(lv.end_date) : st && m.status_until ? "până pe " + new Date(m.status_until).toLocaleString("ro-RO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+        return {
+          id: m.id, name: m.full_name, color: m.color || "#0d9488",
+          teams: (teamsOf[m.id] || []).map(function (t) { return { name: t.name, color: t.color || "#0d9488" }; }),
+          st: st, until: until, task: act ? act.title : null, open: mine.length,
+          blocked: mine.filter(function (t) { return t.status === "blocked"; }).length,
+          _team: teamsOf[m.id] && teamsOf[m.id][0] ? tOrder.indexOf(teamsOf[m.id][0].id) : 999
+        };
+      });
+      // Ordinea dă birourile: colegii din aceeași echipă stau unii lângă alții.
+      list.sort(function (a, b) { return a._team - b._team || a.name.localeCompare(b.name, "ro"); });
+      list.forEach(function (m) { delete m._team; });
+      var who = function (t) { return nameOf[t.assignee_id] || ""; };
+      var board = {
+        today: live.filter(function (t) { return t.due_at && officeDay(t.due_at) === today; }).slice(0, 8).map(function (t) { return { title: t.title, who: who(t) }; }),
+        doing: live.filter(function (t) { return t.status === "in_progress"; }).slice(0, 8).map(function (t) { return { title: t.title, who: who(t) }; })
+      };
+      var petList = [];
+      petRows.forEach(function (p) {
+        var sp = SPECIES_BY_ID[p.species]; if (!sp || !nameOf[p.member_id]) return;
+        try {
+          var svg = svgOf(sp, { still: true, state: "idle", accessory: p.accessory || "none" });
+          var pal = PALETTES[p.color || 0];
+          petList.push({ member_id: p.member_id, name: p.name, img: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg), filter: pal && pal.filter ? pal.filter : "none" });
+        } catch (e) { /* animal fără desen */ }
+      });
+      officeData = { members: list, board: board, pets: petList, ids: list.map(function (m) { return m.id; }) };
+      officeDataAt = nowMs();
+      return officeData;
+    });
+  }
+  function officeSafe(rec, id) {
+    if (!rec || typeof rec !== "object") return null;
+    var num = function (v, lo, hi) { v = Number(v); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : null; };
+    var msgs = Array.isArray(rec.msgs) ? rec.msgs.slice(-10).filter(function (m) { return m && typeof m.id === "string" && typeof m.text === "string"; })
+      .map(function (m) { return { id: m.id.slice(0, 80), text: m.text.slice(0, 200), at: Number(m.at) || 0 }; }) : [];
+    var em = rec.emote && typeof rec.emote.id === "string" ? { id: rec.emote.id.slice(0, 80), e: String(rec.emote.e || "👋").slice(0, 4), to: typeof rec.emote.to === "string" ? rec.emote.to : null, at: Number(rec.emote.at) || 0 } : null;
+    return { id: id, x: num(rec.x, 0, 4000), y: num(rec.y, 0, 4000), dir: num(rec.dir, 0, 3) | 0, moving: !!rec.moving, room: String(rec.room || "").slice(0, 20),
+      avatar: rec.avatar && typeof rec.avatar === "object" ? rec.avatar : null, msgs: msgs, emote: em, ts: Number(rec.ts) || 0, online: rec.online !== false };
+  }
+  function officeFresh(id, rec) {
+    var now = nowMs(), s = officeSeen[id];
+    if (!s || s.ts !== rec.ts) {
+      // prima citire: ne bazăm pe ceas (calculatoarele din rețea au ora sincronizată); apoi, pe faptul că fișierul se schimbă
+      officeSeen[id] = s = { ts: rec.ts, at: !s && Math.abs(now - rec.ts) > 15000 ? 0 : now };
+    }
+    return rec.online && now - s.at < 12000;
+  }
+  function officePoll() {
+    var store = window.__plStore, uid = me();
+    if (!store || !officeData) return Promise.resolve([]);
+    return store.listNames(OFFICE_DIR).catch(function () { return []; }).then(function (names) {
+      var ids = names.filter(function (n) { return /\.json$/.test(n); }).map(function (n) { return n.slice(0, -5); })
+        .filter(function (id) { return officeData.ids.indexOf(id) >= 0; });
+      return Promise.all(ids.map(function (id) {
+        return store.readJSON(OFFICE_DIR.concat([id + ".json"])).then(function (rec) {
+          var r = officeSafe(rec, id); if (r) officeCache[id] = r;
+        }).catch(function () { /* fișier în curs de scriere: rămâne ultima variantă citită */ });
+      }));
+    }).then(function () {
+      return Object.keys(officeCache).filter(function (id) { return officeData.ids.indexOf(id) >= 0; }).map(function (id) {
+        var r = Object.assign({}, officeCache[id]);
+        r.online = id === uid ? true : officeFresh(id, r);
+        return r;
+      });
+    });
+  }
+  function officeWrite(online) {
+    var uid = me(), store = window.__plStore;
+    if (!uid || !store || !officeMine || officeBusy) return Promise.resolve();
+    officeBusy = true; officeDirty = false; officeLastWrite = nowMs();
+    var rec = Object.assign({ v: 1, id: uid }, officeMine, { ts: nowMs(), online: online !== false });
+    return store.writeJSON(OFFICE_DIR.concat([uid + ".json"]), rec).catch(function () { /* se reîncearcă la următorul pas */ })
+      .then(function () { officeBusy = false; });
+  }
+  function officePost(msg) { if (officeFrame && officeFrame.contentWindow) officeFrame.contentWindow.postMessage(msg, "*"); }
+  function officeStop() {
+    if (officeTimer) { clearInterval(officeTimer); officeTimer = null; }
+    if (officeMine) { officeBusy = false; officeWrite(false); }
+    officeFrame = null; officeReady = false;
+  }
+  function officeTick() {
+    if (!officeFrame || !officeFrame.isConnected) { officeStop(); return; }
+    if (officeDirty && nowMs() - officeLastWrite > 600 || nowMs() - officeLastWrite > 4000) officeWrite(true);
+    var refresh = nowMs() - officeDataAt > 20000 ? officeLoad().then(function (d) { officePost({ __plOfficeIn: "members", members: d.members, board: d.board, pets: d.pets }); }) : Promise.resolve();
+    refresh.then(officePoll).then(function (pl) { if (officeReady) officePost({ __plOfficeIn: "players", players: pl }); });
+  }
+  window.addEventListener("message", function (e) {
+    if (!officeFrame || e.source !== officeFrame.contentWindow || !e.data || !e.data.__plOffice) return;
+    var d = e.data, uid = me();
+    var reply = function (p) {
+      return p.then(function (data) { officePost({ __plOfficeIn: "reply", rid: d.rid, ok: true, data: data || null }); })
+        .catch(function (err) { officePost({ __plOfficeIn: "reply", rid: d.rid, ok: false, error: (err && err.message) || "Eroare" }); });
+    };
+    if (d.__plOffice === "ready") {
+      if (!uid) { officePost({ __plOfficeIn: "error", text: "Alege-ți numele în planificator ca să intri în Aventura la birou." }); return; }
+      officeLoad().then(function () { return officePoll(); }).then(function (pl) {
+        var mine = officeCache[uid];
+        officeMine = mine ? { x: mine.x, y: mine.y, dir: mine.dir, moving: false, room: mine.room, avatar: mine.avatar, msgs: [], emote: null } : null;
+        officeReady = true;
+        officePost({ __plOfficeIn: "init", me: uid, dark: isDark(), members: officeData.members, board: officeData.board, pets: officeData.pets, players: pl });
+        if (!officeTimer) officeTimer = setInterval(officeTick, 1500);
+      }).catch(function (err) { officePost({ __plOfficeIn: "error", text: "Biroul nu a putut fi deschis: " + ((err && err.message) || "eroare") }); });
+    } else if (d.__plOffice === "state" && d.s && uid) {
+      var s = officeSafe(d.s, uid); if (!s) return;
+      var tag = function (o) { return o ? [(o.msgs || []).length ? o.msgs[o.msgs.length - 1].id : "", o.emote ? o.emote.id : "", JSON.stringify(o.avatar || null)].join("|") : ""; };
+      var urgent = tag(officeMine) !== tag(s);
+      officeMine = { x: s.x, y: s.y, dir: s.dir, moving: s.moving, room: s.room, avatar: s.avatar, msgs: s.msgs, emote: s.emote };
+      officeCache[uid] = Object.assign({}, officeMine, { id: uid, ts: nowMs(), online: true });
+      officeDirty = true;
+      if (urgent) officeWrite(true); // mesajele, saluturile și personajul nou pleacă imediat
+    } else if (d.__plOffice === "kudos") {
+      var to = typeof d.to === "string" ? d.to : "", body = String(d.body || "").trim().slice(0, 300);
+      if (!uid || !to || to === uid || !body || !officeData || officeData.ids.indexOf(to) < 0) { reply(Promise.reject(new Error("Aprecierea nu poate fi trimisă."))); return; }
+      reply(q({ table: "kudos", action: "insert", rows: [{ to_member_id: to, from_member_id: uid, body: body }] }));
+    } else if (d.__plOffice === "status") {
+      var k = String(d.kind || "");
+      if (!uid || ["available", "focus", "meeting", "break"].indexOf(k) < 0) { reply(Promise.reject(new Error("Status necunoscut."))); return; }
+      reply(q({ table: "members", action: "update", patch: { status_kind: k === "available" ? null : k, status_emoji: null, status_text: null, status_until: null, status_at: new Date().toISOString() },
+        filters: [{ column: "id", op: "eq", value: uid }] }).then(function () {
+        try { window.dispatchEvent(new CustomEvent("pl-status-changed")); } catch (e) { /* ignorat */ }
+        return officeLoad().then(function (dd) { officePost({ __plOfficeIn: "members", members: dd.members, board: dd.board, pets: dd.pets }); });
+      }));
+    }
+  });
+  window.addEventListener("beforeunload", function () { if (officeFrame) officeStop(); });
+  function officePage() {
+    return "<!DOCTYPE html><html lang=\"ro\"><head><meta charset=\"utf-8\"><title>Aventura la birou<\/title><\/head><body style=\"margin:0;background:#1f2430\">" +
+      "<div id=\"pl-boot\" style=\"position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#f3f4f6;font:15px/1.5 system-ui,sans-serif\">Se deschide biroul…<\/div>" +
+      "<script>function lipsa(){document.getElementById('pl-boot').innerHTML='Lipsește fișierul <b>aventura-birou.js<\/b>.<br>Copiază-l din arhiva planificatorului în același folder cu index.html, apoi deschide din nou Aventura la birou.'}<\/script>" +
+      "<script src=\"aventura-birou.js\" onerror=\"lipsa()\"><\/script><\/body><\/html>";
+  }
+  function officeView() {
+    var box = el("div");
+    var top = el("div", "", "");
+    top.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap";
+    var t = el("div");
+    t.appendChild(el("div", "", "🏢 Aventura la birou")); t.firstChild.style.cssText = "font-weight:700;font-size:16px";
+    t.appendChild(el("div", "pl-muted", "Biroul virtual al echipei: toți colegii din planificator, cu statusul și biroul lor."));
+    top.appendChild(t);
+    var f = document.createElement("iframe");
+    var tools = el("div");
+    tools.appendChild(btn("⛶ Ecran complet", function () {
+      Promise.resolve(f.requestFullscreen && f.requestFullscreen()).then(function () { f.focus(); }).catch(function () { toast("Ecranul complet nu este permis aici."); });
+    }));
+    top.appendChild(tools);
+    box.appendChild(top);
+    if (!me()) { box.appendChild(el("div", "pl-muted", "Alege-ți numele în planificator („Cine ești?”) ca să intri în Aventura la birou.")); return box; }
+    if (officeFrame) officeStop();
+    f.setAttribute("sandbox", "allow-scripts allow-same-origin");
+    f.setAttribute("allow", "fullscreen");
+    f.setAttribute("data-game", "office");
+    f.title = "Aventura la birou";
+    f.style.cssText = "display:block;width:100%;height:calc(92vh - 210px);min-height:420px;border:0;border-radius:14px;background:#1f2430";
+    f.onload = function () { f.focus(); };
+    f.srcdoc = officePage();
+    gameFrame = f; officeFrame = f; playingGame = "office";
+    box.appendChild(f);
+    box.appendChild(el("div", "pl-muted", "Colegii care au deschis Aventura la birou apar în timp real; ceilalți stau la birou, în ședință, în pauză sau lipsesc, după statusul din planificator. Dacă tastele nu răspund, dă un click în birou."));
     return box;
   }
   function openPanel(tab) {

@@ -1,0 +1,38 @@
+AVENTURA LA BIROU (5 MIN RELAX) — LICENȚE ȘI AUTORI
+
+Codul jocului (mișcare, hartă, sincronizare prin folderul comun, legătura cu planificatorul) a fost scris
+pentru planificator; nu conține cod din WorkAdventure. Fișierul aventura-birou.js conține însă grafică din
+WorkAdventure (https://github.com/workadventure/workadventure):
+
+1. Harta „Starter kit” (maps/starter/chatzone.json)
+   Credits: Valdo Romao — https://www.linkedin.com/in/valdo-romao/
+   Licență: CC-BY-SA 3.0 (http://creativecommons.org/licenses/by-sa/3.0/)
+   Am păstrat straturile de desen și de coliziuni; zonele video (Jitsi) și linkurile web nu sunt folosite.
+
+2. Tileseturile hărții (tileset1.png, tileset1-repositioning.png, tileset5_export.png, tileset6_export.png)
+   Assets from: hello@workadventu.re
+   Licență: CC-BY-SA 3.0 (http://creativecommons.org/licenses/by-sa/3.0/)
+            GNU GPL 3.0 (http://www.gnu.org/licenses/gpl-3.0.html)
+
+3. Personajele Woka
+   - Personajele gata făcute: colecția Pipoya „Free RPG Character Sprites 32x32”
+     (https://pipoya.itch.io/pipoya-free-rpg-character-sprites-32x32), așa cum sunt incluse în WorkAdventure.
+   - Piesele pentru personajul creat (corp, ochi, păr, haine, pălărie, accesoriu): din WorkAdventure
+     (play/public/resources/customisation), sub licența pachetului „play” din WorkAdventure:
+     GNU Affero General Public License v3, cu următoarea condiție „Commons Clause”:
+
+     "Commons Clause" License Condition
+     The Software is provided to you by the Licensor under the License, as defined below, subject to the
+     following condition. Without limiting other conditions in the License, the grant of rights under the
+     License will not include, and the License does not grant to you, the right to Sell the Software. For
+     purposes of the foregoing, "Sell" means practicing any or all of the rights granted to you under the
+     License to provide to third parties, for a fee or other consideration, a product or service that
+     consists, entirely or substantially, of the Software or the functionality of the Software. Any
+     license notice or attribution required by the License must also include this Commons Cause License
+     Condition notice.
+
+   Pe scurt: planificatorul se poate folosi și copia intern, dar această parte nu se poate vinde.
+
+WorkAdventure este dezvoltat de WorkAdventu.re (TheCodingMachine). Textele complete ale licențelor:
+CC-BY-SA 3.0: http://creativecommons.org/licenses/by-sa/3.0/legalcode
+GPL 3.0 și AGPL 3.0: https://www.gnu.org/licenses/

@@ -1,8 +1,9 @@
 PLANIFICATOR — SPAȚIU COMUN PE FOLDER DE REȚEA (fără server, fără instalare)
 
-1. Copiază toate fișierele din arhivă (index.html, atelier-pdf.js, unelte-pdf-ocr.js, jocuri-tic80.js
-   și fișierele .txt) în același folder de pe discul partajat, de exemplu X:\Planificator.
-   atelier-pdf.js și unelte-pdf-ocr.js sunt pentru Atelier PDF, jocuri-tic80.js pentru jocurile TIC-80.
+1. Copiază toate fișierele din arhivă (index.html, atelier-pdf.js, unelte-pdf-ocr.js, jocuri-tic80.js,
+   aventura-birou.js și fișierele .txt) în același folder de pe discul partajat, de exemplu X:\Planificator.
+   atelier-pdf.js și unelte-pdf-ocr.js sunt pentru Atelier PDF, jocuri-tic80.js pentru jocurile TIC-80,
+   aventura-birou.js pentru Aventura la birou.
    Nu deschide fișierul din Desktop sau din arhiva descărcată: trebuie să fie pe folderul comun.
 2. Deschide index.html cu Google Chrome sau Microsoft Edge (nu cu Firefox).
 3. Prima dată alegi folderul comun („Alege folderul comun”). Toți trebuie să aibă drept de scriere.
@@ -23,7 +24,39 @@ DESIGN ȘI MOD ZI / NOAPTE
   săgețile schimbă săptămâna), iar „Activitate” arată cât s-a finalizat din taskurile cu termen săptămâna aceasta.
   Ambele țin cont de filtrul din dreapta sus: Ale mele / Echipele mele / Toate.
 
-FUNCȚII NOI (versiunea aceasta) — JOCURI TIC-80 ÎN 5 MIN RELAX
+FUNCȚII NOI (versiunea aceasta) — AVENTURA LA BIROU (5 MIN RELAX)
+- 5 min Relax are o secțiune nouă, „🏢 Aventura la birou”: biroul virtual al echipei, după harta
+  „Starter kit” din WorkAdventure (spațiu de lucru, masa din mijloc, sala de ședințe, zona de relax,
+  bucătăria și două camere de discuții), cu personajele Woka din WorkAdventure.
+- TOȚI MEMBRII DIN PLANIFICATOR SUNT ÎN BIROU, fiecare cu numele, echipa (culoarea de sub nume),
+  statusul din feedul „Echipa acum” și biroul lui (colegii din aceeași echipă stau unii lângă alții):
+  • „În ședință” → stă în sala de ședințe; „În pauză” → în zona de relax / bucătărie;
+  • în concediu (din Concedii sau din status), medical, acasă, pe teren, la curs, plecat → pe biroul lui
+    apare un semn (🌴, 🏠, 🎓…) și nu e în birou; ceilalți stau la birou.
+  • Cine are Aventura la birou deschisă se mișcă în timp real pe hartă (lista „🎮 În aventură acum”).
+  Datele se actualizează singure (statusuri la 20 de secunde, colegii din joc la 1,5 secunde).
+- Cum se joacă: săgeți sau W A S D (Shift = alergi) sau click unde vrei să ajungi; rotița mouse-ului
+  apropie/depărtează; „🗺️ Tot biroul” arată toată harta; „🪑 La biroul meu” te duce la birou.
+- Lângă un coleg apeși Spațiu (sau click pe el): vezi statusul, taskul la care lucrează, câte taskuri are
+  deschise și cât durează concediul. Butoane: „👋 Salută” (colegii din joc văd salutul), „⭐ Apreciază”
+  (trimite o apreciere reală în planificator: colegul primește notificare) și „🚶 Mergi lângă”.
+- Bara de jos: mesajul apare în bulă deasupra personajului și îl văd colegii din aceeași cameră sau
+  din apropiere (în istoricul din stânga jos). Mesajele nu se păstrează, sunt doar pentru moment.
+- Locuri speciale: tabla din sala de ședințe (taskurile cu termen azi, ce e în lucru, cine e în ședință);
+  automatul de cafea (îți poți pune statusul „În pauză”); biroul tău („Mă concentrez 🎯” / „Disponibil”);
+  sala de ședințe (te poți marca „În ședință”). Statusul se schimbă doar când apeși tu butonul.
+- „🧍 Personajul meu”: alegi unul din cele 24 de personaje sau îți creezi personajul (corp, ochi, păr,
+  haine, pălărie, accesoriu). Fără alegere, fiecare coleg primește automat un personaj.
+  Animalul tău din 5 min Relax te urmează prin birou și primește XP după 2 minute de joc.
+- CUM MERGE FĂRĂ SERVER: fiecare jucător își scrie poziția și personajul în folderul comun, în
+  aventura/jucatori/<id>.json (fișiere mici); ceilalți le citesc. Nu e nevoie de server sau internet.
+  WorkAdventure original are nevoie de mai multe servere (joc, video, chat); aici s-au păstrat harta,
+  personajele și ideea de birou virtual, iar video/audio nu sunt incluse.
+- FIȘIER: aventura-birou.js (0,9 MB) lângă index.html. Se încarcă doar când deschizi Aventura la birou.
+  Fără el, secțiunea spune ce fișier lipsește; restul planificatorului merge normal.
+- Licențe și autori: LICENTE-AVENTURA.txt.
+
+FUNCȚII NOI (versiunea 7) — JOCURI TIC-80 ÎN 5 MIN RELAX
 - 5 min Relax > Mini jocuri are acum, sub jocurile de până acum, două secțiuni noi cu cartușele consolei
   virtuale TIC-80, fiecare cu imagine din joc, autor și descriere:
   • Jocuri TIC-80: Tetris (AlKau) și Quest for Glory (Deck), un roguelike prin temnițe.
