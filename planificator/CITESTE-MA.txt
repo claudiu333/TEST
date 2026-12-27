@@ -27,7 +27,56 @@ DESIGN ȘI MOD ZI / NOAPTE
   săgețile schimbă săptămâna), iar „Activitate” arată cât s-a finalizat din taskurile cu termen săptămâna aceasta.
   Ambele țin cont de filtrul din dreapta sus: Ale mele / Echipele mele / Toate.
 
-FUNCȚII NOI (versiunea aceasta) — PREZENTĂRI SLIDEV, INFOGRAFICE ȘI MINDMAP STUDIO (INSTRUMENTE UTILE)
+FUNCȚII NOI (versiunea aceasta) — IDEI DE ÎMBUNĂTĂȚIRE, DASHBOARD MAI SIMPLU, EVALUĂRI ÎN PROFIL
+💡 IDEI DE ÎMBUNĂTĂȚIRE (meniu nou)
+- Oricine scrie liber, ca text, ce ar îmbunătăți. Totul este anonim: numele autorului nu se salvează
+  nicăieri în planificator — nici la idei, nici la aprecieri („Îmi place”), nici la comentarii.
+- Când apare o idee nouă, toată echipa (inclusiv autorul, ca să nu se poată deduce cine a scris)
+  primește o notificare la clopoțel; un clic pe ea deschide pagina ideilor.
+- Ideile se pot aprecia și comenta (tot anonim) și se pot ordona după „Cele mai noi” sau
+  „Cele mai apreciate”.
+- Autorul își recunoaște postările după semnul „ideea ta” (doar el îl vede) și le poate modifica
+  sau șterge. Asta funcționează din browserul și calculatorul în care a scris: cheia stă doar acolo.
+  Liderii de echipă și echipa „Internațional” pot șterge mesajele nepotrivite.
+- Notă pentru IT: fișierele din folderul comun sunt scrise de contul Windows al fiecăruia; sistemul
+  de operare poate reține ce cont a creat un fișier. Planificatorul nu salvează nimic despre autor.
+
+🏠 DASHBOARD
+- „Echipa acum” este acum o burtieră pe un singur rând: în stânga statusul tău (clic pe el ca să-l
+  schimbi), apoi colegii cu statusul și taskul la care lucrează, care se derulează singuri când nu
+  încap (se opresc când ții mouse-ul deasupra). În dreapta: câți sunt disponibili, câți lucrează,
+  câți sunt blocați și comutatorul Echipa / Toți.
+- Caseta „Săptămâna echipei” a fost scoasă.
+- Dashboard-ul arată doar taskurile principale; subtaskurile nu mai apar separat (nici la Azi,
+  Restante, Blocate, progresul săptămânii sau Atenționări). Le vezi în continuare în taskul părinte.
+
+⭐ EVALUĂRI → PROFILUL MEU
+- Evaluările nu mai sunt în meniul principal; sunt în „Profilul meu” (clic pe numele tău, jos în
+  stânga). Când ai ceva de evaluat, apare un număr roșu lângă numele tău. Fereastra mică din colț
+  și notificările duc direct acolo.
+
+💡 BRAINSTORMING → INSTRUMENTE UTILE
+- Tabla de Brainstorming a ieșit din meniu și se deschide din „Instrumente utile” (Deschide).
+  Proiectele rămân aceleași.
+
+👥 ADMINISTRARE
+- „Spațiu comun” nu mai apare la Persoane, în echipe sau în liste (rămâne doar intern, ca autor
+  al acțiunilor automate).
+- „Echipa locală” nu se mai creează; dacă e goală (fără membri, taskuri sau proiecte), se șterge
+  singură la pornire. Dacă are ceva în ea, rămâne până o golești. Taskurile adăugate fără echipă
+  aleasă intră în prima echipă a celui care le creează.
+
+🛠️ EROAREA „Something went wrong!”
+- Cauza găsită: un task cu o dată care nu se poate citi (de exemplu „31.12.2026” sau „mâine”, venit
+  dintr-un import sau dintr-o versiune veche) bloca paginile Ziua mea, Listă, Kanban, Timeline și
+  Proiecte. Acum astfel de date se afișează ca „—”, iar datele invalide nu se mai pot salva.
+- Dacă totuși o pagină nu se poate afișa, apare un mesaj în română cu „Încearcă din nou”, „Mergi la
+  Dashboard”, „Reîncarcă aplicația” și „Detalii” (cu buton de copiere, ca să ni le trimiți).
+- O adresă rămasă de la altă versiune (ex. deschizi o versiune veche în aceeași filă) duce acum la
+  „Pagina nu mai există” cu buton spre Dashboard, nu la o pagină goală.
+- Folosiți toți aceeași versiune (cea mai nouă) a fișierului index.html din folderul comun.
+
+FUNCȚII NOI (versiunea 12) — PREZENTĂRI SLIDEV, INFOGRAFICE ȘI MINDMAP STUDIO (INSTRUMENTE UTILE)
 În „Instrumente utile” sunt trei instrumente noi. Toate merg fără internet și, ca celelalte, își
 salvează documentele în folderul comun („Salvează în folderul comun” sau Ctrl+S), pentru toată echipa.
 Documentele se pot redeschide, redenumi, arhiva sau șterge (merg în coșul de gunoi). Dacă închizi un
