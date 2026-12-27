@@ -2957,11 +2957,12 @@ function PlKnow({ws:e}){let t=mT(),n=Ob(),[r,i]=(0,y.useState)(0),a=new Date,o=A
     o.length>0&&(0,I.jsxs)(`div`,{children:[(0,I.jsx)(`p`,{className:`pl-eyebrow`,children:`🎂 Zile de naștere`}),o.map(({m:e,d:t})=>(0,I.jsxs)(`div`,{className:`flex items-center gap-2 py-1 text-sm`,children:[(0,I.jsx)(IS,{users:[e]}),(0,I.jsx)(`span`,{className:`flex-1 truncate`,children:e.full_name}),(0,I.jsx)(`span`,{className:`text-xs text-muted-foreground`,children:ph(t,`yyyy-MM-dd`)===ph(a,`yyyy-MM-dd`)?`Azi 🎉`:Cb(e.birthday_md)})]},e.id))]}),
     c&&(0,I.jsxs)(`div`,{children:[(0,I.jsxs)(`div`,{className:`flex items-center justify-between`,children:[(0,I.jsx)(`p`,{className:`pl-eyebrow`,children:`✨ Sfatul zilei`}),s.length>1&&(0,I.jsx)(`button`,{className:`text-xs text-primary`,onClick:()=>i(e=>e+1),children:`Alt sfat`})]}),(0,I.jsx)(`p`,{className:`text-sm font-medium`,children:c.title}),(0,I.jsx)(vL,{text:c.body,className:`space-y-1 text-sm text-muted-foreground line-clamp-3`})]}),
     (0,I.jsxs)(`div`,{children:[(0,I.jsx)(`p`,{className:`pl-eyebrow`,children:`💛 Aprecieri recente`}),(0,I.jsx)(jO,{ws:e,list:l,empty:`Încă nicio apreciere. Spune „Mulțumesc” unui coleg din pagina Echipă!`})]})]})}
+function PlFocusBtn(){let[,f]=(0,y.useState)(0);(0,y.useEffect)(()=>{let t=setInterval(()=>f(e=>e+1),1000),h=()=>f(e=>e+1);window.addEventListener(`pl-focus`,h);return()=>{clearInterval(t);window.removeEventListener(`pl-focus`,h)}},[]);let s=window.__plFocus&&window.__plFocus.info();return(0,I.jsxs)(`button`,{type:`button`,className:`pl-focus-btn${s?` pl-on`:``}`,title:s?`Deschide sesiunea de focus`:`Pornește o sesiune de focus: alegi durata, intri în ecran complet, iar colegii te văd „Concentrat”`,onClick:()=>{let F=window.__plFocus;F&&(s?F.show():F.open())},children:[(0,I.jsx)(`span`,{children:s&&s.kind===`break`?`☕`:`🎯`}),s?`${s.kind===`break`?`Pauză`:`Focus`} · ${s.left}${s.paused?` (pauză)`:``}`:`Focus`]})}
 function xL(){let e=QS(),t=qS(),[n,r]=Uk({mode:t.role===`admin`?`team`:`mine`}),[tab,setTab]=(0,y.useState)(`today`);(0,y.useEffect)(()=>{try{let e=localStorage.getItem(`dash-mode-`+t.userId);(e===`mine`||e===`team`||e===`all`||e===`unassigned`)&&r(t=>({...t,mode:e}))}catch{}},[t.userId,r]);
   let i=e=>{r(e);try{localStorage.setItem(`dash-mode-`+t.userId,e.mode)}catch{}},a=new Date,w=Wk(e,e.tasks,n,t.memberId),o=w.filter(e=>e.status!==`done`),s=$O(o,rm(a),gm(a)),c=$O(o,Gp(gm(a),0),Tm(a,{weekStartsOn:1})).filter(e=>e.start>gm(a)),l=o.filter(e=>e.due_at&&!e.recurrence&&new Date(e.due_at)<a),u=o.filter(e=>e.status===`blocked`),f=e.tasks.filter(e=>!e.archived&&e.status!==`done`&&!e.due_at&&!e.recurrence&&e.assignee_id===t.memberId),p=e.teamMembers.filter(e=>e.member_id===t.memberId).map(e=>e.team_id),m=(0,y.useMemo)(()=>tk(e),[e]),g=m.reduce((e,t)=>((e[t.kind]??=[]).push(t),e),{}),
   me=e.members.find(e=>e.id===t.memberId),fn=me&&me.id!==PL_SHARED?me.full_name.split(` `)[0]:``,hr=a.getHours(),hi=hr<11?`Bună dimineața`:hr<18?`Bună ziua`:`Bună seara`,late=[...l,...u.filter(e=>!l.includes(e))],go=e=>{setTab(e);setTimeout(()=>document.getElementById(`pl-todo`)?.scrollIntoView({behavior:`smooth`,block:`start`}),30)};
   return(0,I.jsxs)(`div`,{className:`mx-auto max-w-7xl pl-dash`,children:[
-    (0,I.jsx)(yC,{title:fn?`${hi}, ${fn}`:hi,subtitle:ph(a,`EEEE, d MMMM yyyy`,{locale:rC}).replace(/^./,e=>e.toUpperCase()),children:(0,I.jsx)(`div`,{className:`flex rounded-full bg-secondary p-0.5`,children:[`mine`,`team`,`all`].map(e=>(0,I.jsx)(`button`,{onClick:()=>i({...n,mode:e}),className:`rounded-full px-3 py-1 text-xs font-medium ${n.mode===e?`bg-card shadow-sm`:`text-muted-foreground`}`,children:e===`mine`?`Ale mele`:e===`team`?`Echipele mele`:`Toate`},e))})}),
+    (0,I.jsx)(yC,{title:fn?`${hi}, ${fn}`:hi,subtitle:ph(a,`EEEE, d MMMM yyyy`,{locale:rC}).replace(/^./,e=>e.toUpperCase()),children:(0,I.jsxs)(`div`,{className:`pl-dash-acts`,children:[(0,I.jsx)(PlFocusBtn,{}),(0,I.jsx)(`div`,{className:`flex rounded-full bg-secondary p-0.5`,children:[`mine`,`team`,`all`].map(e=>(0,I.jsx)(`button`,{onClick:()=>i({...n,mode:e}),className:`rounded-full px-3 py-1 text-xs font-medium ${n.mode===e?`bg-card shadow-sm`:`text-muted-foreground`}`,children:e===`mine`?`Ale mele`:e===`team`?`Echipele mele`:`Toate`},e))})]})}),
     (0,I.jsxs)(`div`,{className:`pl-top`,children:[(0,I.jsx)(PlHero,{tasks:w}),(0,I.jsxs)(`div`,{className:`pl-stats`,children:[
       (0,I.jsx)(PlStat,{label:`Azi`,value:s.length,icon:kv,tone:`blue`,hint:s.length?`programate azi`:`liber azi`,active:tab===`today`,onClick:()=>go(`today`)}),
       (0,I.jsx)(PlStat,{label:`Restul săptămânii`,value:c.length,icon:Mv,tone:`violet`,hint:`până duminică`,active:tab===`week`,onClick:()=>go(`week`)}),
@@ -5370,9 +5371,11 @@ window.__plGames = {"pixel-fox": {"title": "Pixel Fox", "desc": "Platformer în 
     tabs.appendChild(btn("Vizite" + (nG ? " (" + nG + ")" : ""), function () { panelTab = "visits"; refreshPanel(); }, panelTab === "visits" ? "pl-on" : ""));
     tabs.appendChild(btn("Mini jocuri", function () { panelTab = "games"; playingGame = null; refreshPanel(); }, panelTab === "games" ? "pl-on" : ""));
     tabs.appendChild(btn("🏢 Aventura la birou", function () { panelTab = "office"; playingGame = "office"; refreshPanel(); }, panelTab === "office" ? "pl-on" : ""));
+    tabs.appendChild(btn("🎯 Focus", function () { panelTab = "focus"; playingGame = null; refreshPanel(); }, panelTab === "focus" ? "pl-on" : ""));
     tabs.appendChild(btn("Setări", function () { panelTab = "settings"; refreshPanel(); }, panelTab === "settings" ? "pl-on" : ""));
     box.appendChild(tabs);
     if (panelTab === "office") box.appendChild(officeView());
+    else if (panelTab === "focus") box.appendChild(window.__plFocus ? window.__plFocus.relaxView() : el("div", "pl-muted", "Focus nu este disponibil."));
     else if (panelTab === "games") box.appendChild(gamesView());
     else if (panelTab === "acts") box.appendChild(actsView());
     else if (panelTab === "visits") box.appendChild(visitsView());
@@ -5691,6 +5694,7 @@ window.__plGames = {"pixel-fox": {"title": "Pixel Fox", "desc": "Platformer în 
     }
     refreshPanel();
   }
+  window.__plRelaxClose = function () { closePanel(); };
   function closePanel() { if (panelEl) { panelEl.remove(); panelEl = null; playingGame = null; gameFrame = null; confirmRelease = false; } }
 
   // ---------- Administrare: card de setări ----------
@@ -6665,6 +6669,666 @@ window.__plNodalHtml = "<!doctype html>\n<html lang=\"ro\">\n<head><script>\n// 
     new MutationObserver(function () { ensureNav(); ensureLeaderCard(); ensureFolderLinks(); }).observe(document.documentElement, { childList: true, subtree: true });
   });
   window.__plTeam = { openTeam: openTeam, close: closeTeam };
+})();
+
+</script>
+<script id="pl-focus">
+/* ===== Focus: sesiuni de concentrare cu ecran complet, status vizibil pentru echipă ===== */
+(function () {
+  "use strict";
+  var SHARED = "00000000-0000-4000-8000-000000000001";
+  function me() { try { var m = localStorage.getItem("lan-member"); return m && m !== SHARED ? m : null; } catch (e) { return null; } }
+  function q(body) {
+    return fetch("/api/query", { method: "POST", headers: { "Content-Type": "application/json", "X-LAN-Member": me() || "" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j.error) throw new Error(j.error.message); return j.data; });
+  }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function btn(label, fn, cls, title) { var b = el("button", "pf-btn" + (cls ? " " + cls : ""), label); b.type = "button"; b.onclick = fn; if (title) b.title = title; return b; }
+  function toast(msg) { var t = el("div", "pl-toast", msg); document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3500); }
+  function now() { return Date.now(); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function fmt(ms) { var s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); s %= 60; return h ? h + ":" + pad(m) + ":" + pad(s) : pad(m) + ":" + pad(s); }
+  function hm(t) { var d = new Date(t); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+  function dayKey(t) { var d = new Date(t); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function minWord(n) { return n === 1 ? "1 minut" : n < 20 ? n + " minute" : n + " de minute"; }
+  function isDark() { return document.documentElement.classList.contains("dark"); }
+
+  // ---------- stilul ----------
+  var css = el("style"); css.id = "pl-focus-css";
+  css.textContent = [
+    ".pf-btn{font:inherit;cursor:pointer;border:1px solid var(--border,#e5e7eb);background:var(--card,#fff);color:var(--foreground,#111);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}",
+    ".pf-btn:hover{filter:brightness(.97)}.pf-btn.pf-pri{background:linear-gradient(135deg,#ec4899,#8b5cf6);border-color:transparent;color:#fff;box-shadow:0 8px 22px -8px rgba(236,72,153,.7)}",
+    ".pf-btn:disabled{opacity:.5;cursor:default}",
+    ".pl-dash-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}",
+    ".pl-focus-btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,#ec4899,#8b5cf6);box-shadow:0 6px 18px -6px rgba(236,72,153,.65)}",
+    ".pl-focus-btn.pl-on{animation:pfPulse 2.4s ease-in-out infinite}.pl-focus-btn span{font-size:15px}",
+    "@keyframes pfPulse{50%{box-shadow:0 6px 26px -2px rgba(139,92,246,.85)}}",
+    // fereastra de pornire
+    "#pf-setup{position:fixed;inset:0;z-index:10050;background:rgba(10,8,20,.55);display:flex;align-items:center;justify-content:center;padding:16px}",
+    "#pf-setup .pf-card{background:var(--card,#fff);color:var(--foreground,#111);border-radius:22px;width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.35)}",
+    ".pf-h{font-size:20px;font-weight:800;margin:0}.pf-sub{color:var(--muted-foreground,#6b7280);font-size:13px;margin:4px 0 14px}",
+    ".pf-lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground,#6b7280);margin:14px 0 6px}",
+    ".pf-chips{display:flex;flex-wrap:wrap;gap:6px}.pf-chip{font:inherit;cursor:pointer;border:1px solid var(--border,#e5e7eb);background:transparent;color:inherit;border-radius:12px;padding:8px 12px;font-weight:700;min-width:62px}",
+    ".pf-chip small{display:block;font-weight:500;font-size:11px;opacity:.7}.pf-chip.pf-sel{border-color:#ec4899;background:rgba(236,72,153,.12);color:#db2777}",
+    ".dark .pf-chip.pf-sel{color:#f9a8d4}",
+    ".pf-row{display:flex;gap:8px;align-items:center;margin:6px 0}.pf-row input[type=number]{width:80px}",
+    ".pf-in,.pf-sel-in{font:inherit;border:1px solid var(--border,#e5e7eb);background:transparent;color:inherit;border-radius:10px;padding:8px 10px;width:100%}",
+    ".pf-sel-in option{color:#111}",
+    ".pf-chk{display:flex;gap:8px;align-items:flex-start;margin:7px 0;font-size:13.5px;cursor:pointer}.pf-chk input{margin-top:3px}",
+    ".pf-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}",
+    // ecranul complet
+    "#pf-screen{position:fixed;inset:0;z-index:10060;overflow:hidden;color:#fff;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;display:flex;flex-direction:column;background:#120b1f}",
+    "#pf-screen .pf-wp{position:absolute;inset:-10%;z-index:0;transition:background 1s;animation:pfDrift 38s ease-in-out infinite alternate}",
+    "@keyframes pfDrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-3%,2%) scale(1.06)}100%{transform:translate(2%,-2%) scale(1.03)}}",
+    ".pf-wp-aurora{background:radial-gradient(60% 50% at 20% 25%,#7c3aed 0,transparent 60%),radial-gradient(50% 45% at 80% 30%,#db2777 0,transparent 62%),radial-gradient(55% 55% at 50% 90%,#0ea5e9 0,transparent 60%),#160c2a}",
+    ".pf-wp-dusk{background:radial-gradient(55% 50% at 25% 80%,#f97316 0,transparent 60%),radial-gradient(60% 55% at 75% 20%,#be185d 0,transparent 60%),radial-gradient(50% 50% at 50% 50%,#6d28d9 0,transparent 70%),#1c0b19}",
+    ".pf-wp-mist{background:radial-gradient(55% 50% at 30% 30%,#5eead4 0,transparent 60%),radial-gradient(55% 50% at 75% 70%,#93c5fd 0,transparent 60%),radial-gradient(45% 45% at 60% 20%,#c4b5fd 0,transparent 60%),#0f2533}",
+    ".pf-wp-noir{background:radial-gradient(50% 45% at 30% 30%,#312e81 0,transparent 65%),radial-gradient(45% 45% at 75% 75%,#3b0764 0,transparent 60%),#05040a}",
+    ".pf-wp-forest{background:radial-gradient(55% 50% at 25% 30%,#15803d 0,transparent 60%),radial-gradient(55% 55% at 80% 75%,#0f766e 0,transparent 60%),radial-gradient(40% 40% at 60% 20%,#a3e635 0,transparent 65%),#06140c}",
+    "#pf-screen canvas.pf-fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}",
+    "#pf-screen .pf-scrim{position:absolute;inset:0;z-index:1;background:radial-gradient(70% 60% at 50% 45%,transparent,rgba(0,0,0,.35));pointer-events:none}",
+    ".pf-top,.pf-mid,.pf-dock{position:relative;z-index:2}",
+    ".pf-top{display:flex;align-items:center;gap:8px;padding:16px 20px;flex-wrap:wrap}.pf-top .pf-sp{flex:1}",
+    ".pf-brand{font-weight:800;font-size:15px;display:flex;gap:8px;align-items:center}.pf-brand small{font-weight:500;opacity:.75}",
+    ".pf-glass{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-radius:18px}",
+    ".pf-ic{font:inherit;cursor:pointer;color:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600}.pf-ic:hover{background:rgba(255,255,255,.2)}",
+    ".pf-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:10px;text-align:center;min-height:0}",
+    ".pf-ring{position:relative;width:min(340px,64vmin);height:min(340px,64vmin)}.pf-ring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}",
+    ".pf-ring .pf-glow{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(236,72,153,.35),transparent 68%);filter:blur(10px);transition:opacity .6s}",
+    ".pf-time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}",
+    ".pf-time b{font-size:min(84px,17vmin);font-weight:650;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}",
+    ".pf-time span{margin-top:8px;font-size:13px;opacity:.8;letter-spacing:.08em;text-transform:uppercase;font-weight:700}",
+    ".pf-task{font-size:20px;font-weight:700;max-width:min(680px,90vw);text-shadow:0 2px 12px rgba(0,0,0,.4)}.pf-meta{opacity:.8;font-size:14px;margin-top:-8px}",
+    ".pf-ctrl{display:flex;align-items:center;gap:16px}",
+    ".pf-round{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;font-size:15px;font-weight:700}",
+    ".pf-play{width:80px;height:80px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-size:28px;background:linear-gradient(135deg,#ec4899,#8b5cf6);box-shadow:0 16px 44px -8px rgba(236,72,153,.75)}",
+    ".pf-round:hover,.pf-play:hover{transform:translateY(-2px)}.pf-round,.pf-play{transition:transform .15s}",
+    ".pf-dock{margin:0 auto 16px;width:min(1100px,calc(100% - 28px));display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;padding:14px;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}",
+    ".pf-dock.pf-hide{transform:translateY(130%);opacity:0;pointer-events:none}",
+    ".pf-col h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.75}",
+    ".pf-col{min-width:0;max-height:190px;overflow:auto}.pf-li{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:13.5px}",
+    ".pf-li.pf-done span{text-decoration:line-through;opacity:.6}.pf-li input{accent-color:#ec4899}",
+    ".pf-tl{display:flex;gap:4px;align-items:flex-end;height:46px;margin:6px 0}.pf-tl i{flex:1;border-radius:4px;background:linear-gradient(180deg,#f472b6,#8b5cf6);min-height:3px;opacity:.9}",
+    ".pf-mini{font-size:12.5px;opacity:.8}.pf-col select,.pf-col input[type=range]{width:100%;font:inherit}",
+    ".pf-col select{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:6px 8px;margin:3px 0 7px}.pf-col select option{color:#111}",
+    ".pf-end{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 30px;max-width:520px}",
+    ".pf-end h2{margin:0;font-size:28px}.pf-stars{display:flex;gap:6px}.pf-stars button{font-size:30px;background:transparent;border:0;cursor:pointer;filter:grayscale(1);opacity:.55;transition:transform .1s}",
+    ".pf-stars button.on{filter:none;opacity:1}.pf-stars button:hover{transform:scale(1.15)}",
+    ".pf-end .pf-row{justify-content:center;flex-wrap:wrap}",
+    "#pf-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:10040;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 16px;color:#fff;cursor:pointer;font:700 14px system-ui,sans-serif;background:linear-gradient(135deg,#ec4899,#8b5cf6);box-shadow:0 12px 30px -8px rgba(139,92,246,.8);font-variant-numeric:tabular-nums}",
+    "@media (max-width:820px){.pf-dock{grid-template-columns:1fr;max-height:42vh;overflow:auto}.pf-col{max-height:none}}",
+    // secțiunea din 5 min Relax
+    ".pf-relax .pf-hero{border-radius:20px;padding:20px;color:#fff;background:radial-gradient(60% 70% at 15% 20%,#7c3aed,transparent 60%),radial-gradient(60% 70% at 85% 30%,#db2777,transparent 62%),#1b1030;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}",
+    ".pf-relax .pf-hero h3{margin:0;font-size:22px}.pf-relax .pf-hero p{margin:6px 0 0;opacity:.85}",
+    ".pf-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.pf-kpi{border:1px solid var(--border,#e5e7eb);border-radius:14px;padding:12px}",
+    ".pf-kpi b{display:block;font-size:22px}.pf-kpi span{font-size:12px;color:var(--muted-foreground,#6b7280)}",
+    ".pf-week{display:flex;gap:8px;align-items:flex-end;height:120px;padding:8px 4px 0;border:1px solid var(--border,#e5e7eb);border-radius:14px}",
+    ".pf-week div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted-foreground,#6b7280);height:100%;justify-content:flex-end}",
+    ".pf-week i{width:70%;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#f472b6,#8b5cf6);min-height:3px}",
+    ".pf-hist{margin-top:8px}.pf-hist div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--border,#e5e7eb);font-size:13px}",
+    ".pf-who{display:flex;flex-wrap:wrap;gap:6px}.pf-who span{border-radius:999px;padding:4px 10px;background:rgba(236,72,153,.1);font-size:12.5px}",
+    "@media (max-width:640px){.pf-kpis{grid-template-columns:repeat(2,1fr)}.pf-relax .pf-hero{grid-template-columns:1fr}}"
+  ].join("\n");
+  document.head.appendChild(css);
+
+  // ---------- starea sesiunii (păstrată în browser, ca să supraviețuiască unei reîncărcări) ----------
+  var KEY = function () { return "pl-focus-state-" + (me() || "x"); };
+  var PREF = "pl-focus-prefs";
+  var st = null, prefs = { minutes: 25, autoBreak: true, setStatus: true, showTask: true, inProgress: true, wp: "aurora", fx: "stars", sound: "none", vol: 0.4 };
+  try { Object.assign(prefs, JSON.parse(localStorage.getItem(PREF) || "{}")); } catch (e) { /* ignorat */ }
+  function savePrefs() { try { localStorage.setItem(PREF, JSON.stringify(prefs)); } catch (e) { /* ignorat */ } }
+  function load() { try { st = JSON.parse(localStorage.getItem(KEY()) || "null"); } catch (e) { st = null; } }
+  function save() { try { if (st) localStorage.setItem(KEY(), JSON.stringify(st)); else localStorage.removeItem(KEY()); } catch (e) { /* ignorat */ } emit(); }
+  function emit() { try { window.dispatchEvent(new CustomEvent("pl-focus")); } catch (e) { /* ignorat */ } }
+  function left() { if (!st) return 0; return st.paused ? st.remaining : st.endAt - now(); }
+  window.addEventListener("storage", function (e) { if (e.key === KEY()) { load(); render(); emit(); } });
+
+  // ---------- istoricul sesiunilor (în folderul comun, per persoană) ----------
+  var hist = null;
+  function histPath() { return ["focus", (me() || "x") + ".json"]; }
+  function loadHist() {
+    var S = window.__plStore;
+    if (!S || !me()) return Promise.resolve(hist = hist || []);
+    return S.readJSON(histPath()).then(function (d) { hist = d && Array.isArray(d.sessions) ? d.sessions : []; return hist; })
+      .catch(function () { hist = hist || []; return hist; });
+  }
+  function addHist(rec) {
+    return loadHist().then(function () {
+      hist.push(rec); if (hist.length > 1500) hist = hist.slice(-1500);
+      var S = window.__plStore;
+      if (S && me()) return S.writeJSON(histPath(), { format: "planificator-focus-v1", sessions: hist }).catch(function () { /* se pierde doar istoricul */ });
+    }).then(emit);
+  }
+  function updateHist(id, patch) {
+    return loadHist().then(function () {
+      var r = hist.filter(function (x) { return x.id === id; })[0]; if (!r) return;
+      Object.assign(r, patch);
+      var S = window.__plStore;
+      if (S && me()) return S.writeJSON(histPath(), { format: "planificator-focus-v1", sessions: hist }).catch(function () { /* ignorat */ });
+    }).then(emit);
+  }
+
+  // ---------- statusul din planificator (îl văd toți colegii) ----------
+  function myRow() { return q({ table: "members", action: "select", filters: [{ column: "id", op: "eq", value: me() }] }).then(function (r) { return r[0] || null; }); }
+  function setStatus(kind, text, untilMs) {
+    if (!me()) return Promise.resolve();
+    var at = new Date().toISOString();
+    return q({ table: "members", action: "update", patch: { status_kind: kind, status_emoji: null, status_text: text || null, status_until: untilMs ? new Date(untilMs).toISOString() : null, status_at: at },
+      filters: [{ column: "id", op: "eq", value: me() }] }).then(function () { if (st) { st.statusAt = at; save(); } });
+  }
+  function statusText() {
+    if (!st) return null;
+    if (st.kind === "break") return "Pauză după focus";
+    return st.task && prefs.showTask ? ("Focus: " + st.task.title).slice(0, 60) : "Sesiune de focus";
+  }
+  function pushStatus() {
+    if (!st || !st.setStatus) return Promise.resolve();
+    var until = st.paused ? now() + st.remaining + 15 * 60000 : st.endAt;
+    return setStatus(st.kind === "break" ? "break" : "focus", statusText(), until).catch(function (e) { toast("Statusul nu a putut fi schimbat: " + e.message); });
+  }
+  function restoreStatus(prev, ourAt) {
+    // Pune înapoi statusul de dinainte, doar dacă între timp nu l-a schimbat altcineva / altceva.
+    return myRow().then(function (r) {
+      if (!r || (ourAt && r.status_at && r.status_at !== ourAt)) return;
+      var p = prev || {};
+      var expired = p.status_until && new Date(p.status_until) < new Date();
+      return q({ table: "members", action: "update", patch: {
+        status_kind: expired ? null : p.status_kind || null, status_emoji: expired ? null : p.status_emoji || null,
+        status_text: expired ? null : p.status_text || null, status_until: expired ? null : p.status_until || null, status_at: new Date().toISOString()
+      }, filters: [{ column: "id", op: "eq", value: me() }] });
+    }).catch(function () { /* statusul expiră oricum singur */ });
+  }
+
+  // ---------- sunete (generate în browser, fără fișiere) ----------
+  var AC = null, noise = null;
+  function ac() { if (!AC) { var C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); } if (AC && AC.state === "suspended") AC.resume(); return AC; }
+  function chime() {
+    var a = ac(); if (!a) return;
+    [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+      var o = a.createOscillator(), g = a.createGain(), t = a.currentTime + i * 0.16;
+      o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 1.2);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 1.3);
+    });
+  }
+  function stopSound() { if (noise) { try { noise.src.stop(); noise.extra.forEach(function (n) { n.stop(); }); } catch (e) { /* ignorat */ } noise = null; } }
+  function startSound(kind) {
+    stopSound();
+    if (!kind || kind === "none") return;
+    var a = ac(); if (!a) return;
+    var len = a.sampleRate * 4, buf = a.createBuffer(2, len, a.sampleRate);
+    for (var ch = 0; ch < 2; ch++) {
+      var d = buf.getChannelData(ch), last = 0;
+      for (var i = 0; i < len; i++) {
+        var w = Math.random() * 2 - 1;
+        if (kind === "brown" || kind === "waves") { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
+        else if (kind === "rain") { last = 0.97 * last + 0.03 * w; d[i] = (w * 0.35 + last * 2) * (Math.random() < 0.0009 ? 4 : 1); }
+        else d[i] = w * 0.5;
+      }
+    }
+    var src = a.createBufferSource(); src.buffer = buf; src.loop = true;
+    var filt = a.createBiquadFilter(); filt.type = "lowpass"; filt.frequency.value = kind === "white" ? 9000 : kind === "rain" ? 3800 : 900;
+    var g = a.createGain(); g.gain.value = prefs.vol * (kind === "white" ? 0.35 : 0.6);
+    src.connect(filt); filt.connect(g); g.connect(a.destination);
+    var extra = [];
+    if (kind === "waves") { // valuri: volumul crește și scade încet
+      var lfo = a.createOscillator(), lg = a.createGain(); lfo.frequency.value = 0.09; lg.gain.value = prefs.vol * 0.45;
+      lfo.connect(lg); lg.connect(g.gain); lfo.start(); extra.push(lfo);
+    }
+    src.start(); noise = { src: src, gain: g, kind: kind, extra: extra };
+  }
+  function setVol(v) { prefs.vol = v; savePrefs(); if (noise) noise.gain.gain.value = v * (noise.kind === "white" ? 0.35 : 0.6); }
+
+  // ---------- efecte animate ----------
+  var fxRaf = 0, fxParts = [];
+  function runFx(cv, kind) {
+    cancelAnimationFrame(fxRaf); fxParts = [];
+    var g = cv.getContext("2d");
+    function size() { var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; g.setTransform(d, 0, 0, d, 0, 0); return r; }
+    var r = size(), W = r.width, H = r.height;
+    var n = kind === "rain" ? 160 : kind === "snow" ? 120 : kind === "stars" ? 170 : kind === "fireflies" ? 40 : 0;
+    for (var i = 0; i < n; i++) fxParts.push({ x: Math.random() * W, y: Math.random() * H, v: Math.random(), p: Math.random() * 6.28 });
+    function step(t) {
+      fxRaf = requestAnimationFrame(step);
+      if (!cv.isConnected) { cancelAnimationFrame(fxRaf); return; }
+      var rr = cv.getBoundingClientRect(); if (Math.abs(rr.width - W) > 2 || Math.abs(rr.height - H) > 2) { r = size(); W = r.width; H = r.height; }
+      g.clearRect(0, 0, W, H);
+      fxParts.forEach(function (p) {
+        if (kind === "rain") {
+          p.y += 9 + p.v * 9; p.x -= 1.2; if (p.y > H) { p.y = -20; p.x = Math.random() * W * 1.1; }
+          g.strokeStyle = "rgba(200,220,255," + (0.18 + p.v * 0.3) + ")"; g.lineWidth = 1; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - 2, p.y + 12 + p.v * 8); g.stroke();
+        } else if (kind === "snow") {
+          p.y += 0.5 + p.v * 1.2; p.x += Math.sin(t / 1200 + p.p) * 0.4; if (p.y > H) { p.y = -5; p.x = Math.random() * W; }
+          g.fillStyle = "rgba(255,255,255," + (0.4 + p.v * 0.5) + ")"; g.beginPath(); g.arc(p.x, p.y, 1 + p.v * 2.2, 0, 6.28); g.fill();
+        } else if (kind === "stars") {
+          var a = 0.25 + 0.6 * Math.abs(Math.sin(t / (900 + p.v * 1800) + p.p));
+          g.fillStyle = "rgba(255,255,255," + a + ")"; g.beginPath(); g.arc(p.x, p.y, 0.5 + p.v * 1.3, 0, 6.28); g.fill();
+        } else if (kind === "fireflies") {
+          p.x += Math.cos(t / 2000 + p.p) * 0.5; p.y += Math.sin(t / 1700 + p.p * 2) * 0.4;
+          var b = 0.3 + 0.7 * Math.abs(Math.sin(t / 700 + p.p));
+          var gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, 10); gr.addColorStop(0, "rgba(253,230,138," + b + ")"); gr.addColorStop(1, "rgba(253,230,138,0)");
+          g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, 10, 0, 6.28); g.fill();
+        }
+      });
+    }
+    if (n) fxRaf = requestAnimationFrame(step);
+  }
+
+  // ---------- date din planificator ----------
+  function myTasks() {
+    return q({ table: "tasks", action: "select" }).then(function (rows) {
+      var uid = me();
+      var mine = rows.filter(function (t) { return !t.archived && !t.parent_id && t.status !== "done" && (t.assignee_id === uid || (t.collaborator_ids || []).indexOf(uid) >= 0); });
+      var rank = { in_progress: 0, blocked: 1, todo: 2 };
+      mine.sort(function (a, b) { return (rank[a.status] == null ? 3 : rank[a.status]) - (rank[b.status] == null ? 3 : rank[b.status]) || String(a.due_at || "9").localeCompare(String(b.due_at || "9")); });
+      return { mine: mine, all: rows };
+    }).catch(function () { return { mine: [], all: [] }; });
+  }
+
+  // ---------- fereastra de pornire ----------
+  var PRESETS = [[15, "scurt"], [25, "Pomodoro"], [45, "profund"], [60, "1 oră"], [90, "1 h 30"]];
+  function setupForm(onStart, compact) {
+    var box = el("div");
+    var minutes = prefs.minutes || 25, taskId = "", tasks = [];
+    box.appendChild(el("div", "pf-lbl", "Cât timp stai în focus?"));
+    var chips = el("div", "pf-chips");
+    var custom = el("input", "pf-in"); custom.type = "number"; custom.min = "1"; custom.max = "480"; custom.placeholder = "min";
+    function paint() {
+      chips.querySelectorAll(".pf-chip").forEach(function (c) { c.classList.toggle("pf-sel", +c.dataset.m === minutes); });
+      if (!PRESETS.some(function (p) { return p[0] === minutes; })) custom.value = minutes;
+      startB.textContent = "🎯 Pornește focusul · " + minWord(minutes);
+    }
+    PRESETS.forEach(function (p) {
+      var c = el("button", "pf-chip"); c.type = "button"; c.dataset.m = p[0];
+      c.appendChild(document.createTextNode(p[0] + " min")); c.appendChild(el("small", "", p[1]));
+      c.onclick = function () { minutes = p[0]; custom.value = ""; paint(); };
+      chips.appendChild(c);
+    });
+    box.appendChild(chips);
+    var cr = el("div", "pf-row"); cr.appendChild(el("span", "", "Sau alt număr de minute:")); custom.style.width = "90px"; cr.appendChild(custom);
+    custom.oninput = function () { var v = Math.round(+custom.value); if (v >= 1 && v <= 480) { minutes = v; paint(); } };
+    box.appendChild(cr);
+    box.appendChild(el("div", "pf-lbl", "La ce lucrezi? (opțional)"));
+    var sel = el("select", "pf-sel-in"); sel.appendChild(new Option("— Fără un task anume —", ""));
+    sel.onchange = function () { taskId = sel.value; };
+    box.appendChild(sel);
+    myTasks().then(function (r) {
+      tasks = r.mine;
+      var lab = { in_progress: "în lucru", blocked: "blocat", todo: "de făcut" };
+      tasks.forEach(function (t) { sel.appendChild(new Option(t.title + " (" + (lab[t.status] || t.status) + ")", t.id)); });
+    });
+    function chk(label, key, hint) {
+      var l = el("label", "pf-chk"), i = el("input"); i.type = "checkbox"; i.checked = !!prefs[key];
+      i.onchange = function () { prefs[key] = i.checked; savePrefs(); };
+      l.appendChild(i); var s = el("span", "", label); if (hint) { s.appendChild(el("br")); var h = el("small", "", hint); h.style.opacity = ".7"; s.appendChild(h); } l.appendChild(s);
+      return l;
+    }
+    box.appendChild(el("div", "pf-lbl", "Opțiuni"));
+    box.appendChild(chk("Schimbă-mi statusul în „🎯 Concentrat (nu deranja)”", "setStatus", "Toți colegii îl văd în „Echipa acum”, până la finalul sesiunii. Apoi revine statusul de dinainte."));
+    box.appendChild(chk("Arată colegilor la ce task lucrez", "showTask"));
+    box.appendChild(chk("Trece taskul ales „În lucru”", "inProgress"));
+    box.appendChild(chk("Propune o pauză de 5 minute la final", "autoBreak"));
+    var foot = el("div", "pf-foot");
+    var startB = btn("", function () {
+      prefs.minutes = minutes; savePrefs();
+      var t = tasks.filter(function (x) { return x.id === taskId; })[0] || null;
+      onStart({ minutes: minutes, task: t ? { id: t.id, title: t.title, status: t.status } : null });
+    }, "pf-pri");
+    foot.appendChild(startB);
+    box.appendChild(foot);
+    paint();
+    box.__foot = foot;
+    return box;
+  }
+  function openSetup() {
+    if (!me()) { toast("Alege-ți întâi numele în planificator."); return; }
+    if (st) { showScreen(true); return; }
+    var wrap = el("div"); wrap.id = "pf-setup";
+    var card = el("div", "pf-card"); wrap.appendChild(card);
+    wrap.addEventListener("mousedown", function (e) { if (e.target === wrap) wrap.remove(); });
+    card.appendChild(el("h2", "pf-h", "🎯 Focus"));
+    card.appendChild(el("p", "pf-sub", "Alege durata. Pornește în ecran complet, cu timpul care scade, iar colegii văd că ești concentrat."));
+    var f = setupForm(function (o) { wrap.remove(); start(o); });
+    f.__foot.insertBefore(btn("Renunță", function () { wrap.remove(); }), f.__foot.firstChild);
+    card.appendChild(f);
+    document.body.appendChild(wrap);
+    document.addEventListener("keydown", function esc(e) { if (e.key === "Escape") { wrap.remove(); document.removeEventListener("keydown", esc); } });
+  }
+
+  // ---------- pornire / oprire ----------
+  function start(o, kind) {
+    var uid = me(); if (!uid) return;
+    ac(); // sunetul are nevoie de un click al utilizatorului
+    var ms = Math.round(o.minutes * 60000);
+    var prevP = o.prev !== undefined ? Promise.resolve(o.prev) : myRow().then(function (r) {
+      if (!r || r.status_kind === "focus" || r.status_kind === "break") return null;
+      return { status_kind: r.status_kind, status_emoji: r.status_emoji, status_text: r.status_text, status_until: r.status_until };
+    }).catch(function () { return null; });
+    st = { id: uid + "-" + now().toString(36), kind: kind || "focus", startAt: now(), endAt: now() + ms, total: ms, paused: false, remaining: 0, pausedMs: 0,
+      task: o.task || null, setStatus: !!prefs.setStatus, prev: null, minutes: o.minutes };
+    save();
+    showScreen(true);
+    goFull();
+    prevP.then(function (prev) {
+      if (!st) return;
+      st.prev = prev; save();
+      pushStatus().then(function () { emit(); });
+      if (st.kind === "focus" && st.task && prefs.inProgress && st.task.status === "todo") {
+        q({ table: "tasks", action: "update", patch: { status: "in_progress" }, filters: [{ column: "id", op: "eq", value: st.task.id }] }).catch(function () { /* fără drept de modificare */ });
+      }
+    });
+    if (prefs.sound && prefs.sound !== "none") startSound(prefs.sound);
+  }
+  function pause() {
+    if (!st || st.paused) return;
+    st.paused = true; st.remaining = Math.max(0, st.endAt - now()); st.pauseAt = now(); save(); pushStatus(); render();
+  }
+  function resume() {
+    if (!st || !st.paused) return;
+    st.pausedMs += now() - (st.pauseAt || now()); st.paused = false; st.endAt = now() + st.remaining; save(); pushStatus(); render();
+  }
+  function addMin(m) {
+    if (!st) return;
+    var d = m * 60000;
+    if (st.paused) st.remaining = Math.max(60000, st.remaining + d); else st.endAt = Math.max(now() + 60000, st.endAt + d);
+    st.total = Math.max(60000, st.total + d); save(); pushStatus(); render();
+  }
+  function finish(completed) {
+    if (!st) return;
+    var s = st; st = null; save();
+    var ended = s.paused ? s.pauseAt || now() : Math.min(now(), s.endAt);
+    var focusedMs = Math.max(0, ended - s.startAt - (s.pausedMs || 0));
+    var rec = { id: s.id, kind: s.kind, start: new Date(s.startAt).toISOString(), end: new Date(ended).toISOString(), planned: Math.round(s.total / 60000),
+      minutes: Math.round(focusedMs / 60000), completed: !!completed, task_id: s.task ? s.task.id : null, task_title: s.task ? s.task.title : null, rating: null };
+    if (rec.minutes >= 1 || completed) addHist(rec);
+    var chain = completed && s.kind === "focus" && prefs.autoBreak;
+    if (s.setStatus) restoreStatus(s.prev, s.statusAt).then(emit);
+    if (completed) { chime(); notify(s.kind === "break" ? "Pauza s-a terminat" : "Sesiune de focus încheiată", s.kind === "break" ? "Gata de încă o sesiune?" : "Ai stat " + minWord(rec.minutes) + " în focus. Bravo!"); }
+    lastDone = { rec: rec, prev: s.prev, task: s.task, chain: chain };
+    if (completed || rec.minutes >= 1) showEnd(); else { stopSound(); hideScreen(); }
+    emit();
+  }
+  var lastDone = null;
+  function notify(title, body) {
+    try {
+      if (window.Notification && Notification.permission === "granted" && document.hidden) new Notification(title, { body: body });
+    } catch (e) { /* ignorat */ }
+  }
+
+  // ---------- ecranul complet ----------
+  var screen = null, pill = null, ui = {};
+  function goFull() {
+    if (!screen) return;
+    if (document.fullscreenElement === screen) return;
+    var p = screen.requestFullscreen ? screen.requestFullscreen() : null;
+    if (p && p.catch) p.catch(function () { /* fără ecran complet: rămâne pe toată fereastra */ });
+  }
+  function hideScreen() {
+    if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) { /* ignorat */ } }
+    if (screen) { cancelAnimationFrame(fxRaf); screen.remove(); screen = null; }
+    render();
+  }
+  function showScreen(build) {
+    if (screen) { render(); return; }
+    if (!build) return;
+    screen = el("div"); screen.id = "pf-screen"; screen.tabIndex = -1;
+    var wp = el("div", "pf-wp pf-wp-" + prefs.wp); screen.appendChild(wp); ui.wp = wp;
+    var fx = el("canvas", "pf-fx"); screen.appendChild(fx); ui.fx = fx;
+    screen.appendChild(el("div", "pf-scrim"));
+    // bara de sus
+    var top = el("div", "pf-top");
+    var brand = el("div", "pf-brand"); brand.appendChild(el("span", "", "🎯 Focus")); ui.brandSub = el("small", "", ""); brand.appendChild(ui.brandSub);
+    top.appendChild(brand); top.appendChild(el("span", "pf-sp"));
+    ui.zen = btn("🧘 Mod zen", function () { ui.dock.classList.toggle("pf-hide"); ui.zen.textContent = ui.dock.classList.contains("pf-hide") ? "☰ Arată panoul" : "🧘 Mod zen"; }, "pf-ic pf-glass", "Ascunde panoul de jos");
+    ui.fsb = btn("⛶ Ecran complet", function () { if (document.fullscreenElement) document.exitFullscreen(); else goFull(); }, "pf-ic pf-glass");
+    top.appendChild(ui.zen); top.appendChild(ui.fsb);
+    top.appendChild(btn("— Micșorează", function () { hideScreen(); }, "pf-ic pf-glass", "Timpul continuă; îl vezi în colțul din dreapta jos"));
+    ui.stopB = btn("✕ Oprește", function () { if (!st) { hideScreen(); return; } if (confirm("Oprești sesiunea de focus acum?")) finish(false); }, "pf-ic pf-glass");
+    top.appendChild(ui.stopB);
+    screen.appendChild(top);
+    // mijlocul
+    var mid = el("div", "pf-mid"); ui.mid = mid;
+    screen.appendChild(mid);
+    // panoul de jos
+    var dock = el("div", "pf-dock pf-glass"); ui.dock = dock;
+    var c1 = el("div", "pf-col"), c2 = el("div", "pf-col"), c3 = el("div", "pf-col");
+    ui.c1 = c1; ui.c2 = c2;
+    c3.appendChild(el("h4", "", "Atmosferă"));
+    function selOf(label, opts, val, fn) {
+      c3.appendChild(el("div", "pf-mini", label));
+      var s = el("select"); opts.forEach(function (o) { var op = new Option(o[1], o[0]); if (o[0] === val) op.selected = true; s.appendChild(op); });
+      s.onchange = function () { fn(s.value); }; c3.appendChild(s); return s;
+    }
+    selOf("Sunet de fundal", [["none", "🔇 Liniște"], ["rain", "🌧️ Ploaie"], ["waves", "🌊 Valuri"], ["brown", "🟤 Zgomot maro (calm)"], ["white", "⚪ Zgomot alb"]], prefs.sound, function (v) { prefs.sound = v; savePrefs(); startSound(v); });
+    var vol = el("input"); vol.type = "range"; vol.min = "0"; vol.max = "1"; vol.step = "0.05"; vol.value = prefs.vol; vol.oninput = function () { setVol(+vol.value); };
+    c3.appendChild(el("div", "pf-mini", "Volum")); c3.appendChild(vol);
+    selOf("Fundal", [["aurora", "Aurora"], ["dusk", "Apus"], ["mist", "Ceață"], ["forest", "Pădure"], ["noir", "Noapte"]], prefs.wp, function (v) { prefs.wp = v; savePrefs(); ui.wp.className = "pf-wp pf-wp-" + v; });
+    selOf("Efect", [["none", "Fără"], ["stars", "✨ Stele"], ["rain", "🌧️ Ploaie"], ["snow", "❄️ Ninsoare"], ["fireflies", "🪲 Licurici"]], prefs.fx, function (v) { prefs.fx = v; savePrefs(); runFx(ui.fx, v); });
+    dock.appendChild(c1); dock.appendChild(c2); dock.appendChild(c3);
+    screen.appendChild(dock);
+    screen.addEventListener("keydown", function (e) {
+      if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+      if (e.key === " ") { e.preventDefault(); if (st) { if (st.paused) resume(); else pause(); } }
+    });
+    document.body.appendChild(screen);
+    screen.focus();
+    runFx(fx, prefs.fx);
+    ui.view = "";
+    render();
+    fillDock();
+  }
+  function ringSvg() {
+    var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 260 260");
+    svg.innerHTML = '<defs><linearGradient id="pfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#8b5cf6"/><\/linearGradient>' +
+      '<linearGradient id="pfb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#60a5fa"/><\/linearGradient><\/defs>' +
+      '<circle cx="130" cy="130" r="112" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="7"/>' +
+      '<circle class="pf-arc" cx="130" cy="130" r="112" fill="none" stroke="url(#pfg)" stroke-width="7" stroke-linecap="round" style="filter:drop-shadow(0 0 10px rgba(236,72,153,.6));transition:stroke-dashoffset .5s"/>';
+    return svg;
+  }
+  function buildRun() {
+    var mid = ui.mid; mid.innerHTML = "";
+    var ring = el("div", "pf-ring"); ring.appendChild(el("div", "pf-glow"));
+    var svg = ringSvg(); ring.appendChild(svg); ui.arc = svg.querySelector(".pf-arc");
+    var tm = el("div", "pf-time"); ui.time = el("b", "", "00:00"); ui.label = el("span", "", "Focus"); tm.appendChild(ui.time); tm.appendChild(ui.label); ring.appendChild(tm);
+    mid.appendChild(ring);
+    ui.task = el("div", "pf-task", ""); mid.appendChild(ui.task);
+    ui.meta = el("div", "pf-meta", ""); mid.appendChild(ui.meta);
+    var ctrl = el("div", "pf-ctrl");
+    ctrl.appendChild(btn("−5", function () { addMin(-5); }, "pf-round pf-glass", "Scade 5 minute"));
+    ui.play = el("button", "pf-play", "⏸"); ui.play.type = "button"; ui.play.title = "Pauză (Spațiu)";
+    ui.play.onclick = function () { if (!st) return; if (st.paused) resume(); else pause(); };
+    ctrl.appendChild(ui.play);
+    ctrl.appendChild(btn("+5", function () { addMin(5); }, "pf-round pf-glass", "Adaugă 5 minute"));
+    mid.appendChild(ctrl);
+    ui.view = "run";
+  }
+  function buildEnd() {
+    var mid = ui.mid; mid.innerHTML = ""; ui.view = "end";
+    var d = lastDone || { rec: { minutes: 0, kind: "focus" } }, r = d.rec;
+    var box = el("div", "pf-end pf-glass");
+    if (r.kind === "break") {
+      box.appendChild(el("h2", "", "☕ Pauza s-a terminat"));
+      box.appendChild(el("div", "", "Te-ai odihnit " + minWord(r.minutes) + ". Gata de încă o sesiune?"));
+    } else {
+      box.appendChild(el("h2", "", r.completed ? "Bravo! 🎉" : "Sesiune oprită"));
+      box.appendChild(el("div", "", "Ai stat " + minWord(r.minutes) + " în focus" + (r.task_title ? " pe „" + r.task_title + "”" : "") + "."));
+      box.appendChild(el("div", "pf-mini", "Cât de bine te-ai concentrat?"));
+      var stars = el("div", "pf-stars");
+      [1, 2, 3, 4, 5].forEach(function (n) {
+        var b = el("button", "", "⭐"); b.type = "button"; b.title = n + " din 5";
+        b.onclick = function () { stars.querySelectorAll("button").forEach(function (x, i) { x.classList.toggle("on", i < n); }); updateHist(r.id, { rating: n }); };
+        stars.appendChild(b);
+      });
+      box.appendChild(stars);
+    }
+    var row = el("div", "pf-row");
+    if (r.kind !== "break") row.appendChild(btn("☕ Pauză 5 min", function () { start({ minutes: 5, task: d.task, prev: d.prev || null }, "break"); }, d.chain ? "pf-pri" : "pf-ic pf-glass"));
+    row.appendChild(btn("🎯 Încă " + (prefs.minutes || 25) + " min", function () { start({ minutes: prefs.minutes || 25, task: d.task, prev: d.prev || null }); }, r.kind === "break" || !d.chain ? "pf-pri" : "pf-ic pf-glass"));
+    if (d.task && r.kind !== "break") row.appendChild(btn("✅ Taskul e gata", function () {
+      q({ table: "tasks", action: "update", patch: { status: "done" }, filters: [{ column: "id", op: "eq", value: d.task.id }] })
+        .then(function () { toast("Taskul „" + d.task.title + "” e finalizat. 🎉"); d.task = null; buildEnd(); }).catch(function (e) { toast(e.message); });
+    }, "pf-ic pf-glass"));
+    row.appendChild(btn("Închide", function () { stopSound(); hideScreen(); }, "pf-ic pf-glass"));
+    box.appendChild(row);
+    mid.appendChild(box);
+    fillDock();
+  }
+  function showEnd() { if (!screen) showScreen(true); buildEnd(); render(); }
+  function fillDock() {
+    if (!screen) return;
+    var c1 = ui.c1, c2 = ui.c2;
+    c1.innerHTML = ""; c2.innerHTML = "";
+    var task = st ? st.task : lastDone && lastDone.task;
+    c1.appendChild(el("h4", "", task ? "Subtaskuri · " + task.title : "Taskul tău"));
+    if (!task) c1.appendChild(el("div", "pf-mini", "Sesiune fără un task anume. Alege un task data viitoare, ca să-l vezi aici cu subtaskurile lui."));
+    else q({ table: "tasks", action: "select", filters: [{ column: "parent_id", op: "eq", value: task.id }] }).then(function (subs) {
+      subs = subs.filter(function (s) { return !s.archived; });
+      if (!subs.length) { c1.appendChild(el("div", "pf-mini", "Taskul nu are subtaskuri.")); return; }
+      subs.forEach(function (s) {
+        var li = el("label", "pf-li" + (s.status === "done" ? " pf-done" : "")), cb = el("input"); cb.type = "checkbox"; cb.checked = s.status === "done";
+        cb.onchange = function () {
+          q({ table: "tasks", action: "update", patch: { status: cb.checked ? "done" : "todo" }, filters: [{ column: "id", op: "eq", value: s.id }] })
+            .then(function () { li.classList.toggle("pf-done", cb.checked); }).catch(function (e) { cb.checked = !cb.checked; toast(e.message); });
+        };
+        li.appendChild(cb); li.appendChild(el("span", "", s.title)); c1.appendChild(li);
+      });
+    }).catch(function () { /* ignorat */ });
+    c2.appendChild(el("h4", "", "Azi"));
+    loadHist().then(function (h) {
+      var today = h.filter(function (x) { return x.kind === "focus" && dayKey(x.start) === dayKey(now()); });
+      var mins = today.reduce(function (a, x) { return a + (x.minutes || 0); }, 0);
+      c2.appendChild(el("div", "", "⏱️ " + minWord(mins) + " de focus · " + today.length + (today.length === 1 ? " sesiune" : " sesiuni")));
+      var tl = el("div", "pf-tl"), mx = Math.max.apply(null, today.map(function (x) { return x.minutes || 1; }).concat([25]));
+      today.slice(-14).forEach(function (x) { var i = el("i"); i.style.height = Math.max(6, (x.minutes || 1) / mx * 100) + "%"; i.title = hm(x.start) + " · " + minWord(x.minutes || 0) + (x.task_title ? " · " + x.task_title : ""); tl.appendChild(i); });
+      if (!today.length) tl.appendChild(el("div", "pf-mini", "Prima sesiune de azi. Spor!"));
+      c2.appendChild(tl);
+      if (st && st.setStatus) c2.appendChild(el("div", "pf-mini", "Colegii te văd: 🎯 Concentrat (nu deranja), până la " + hm(st.paused ? now() + st.remaining : st.endAt) + "."));
+    });
+  }
+  var lastTitle = null;
+  function render() {
+    // butonul flotant când ecranul e micșorat
+    if (st && !screen) {
+      if (!pill) { pill = el("button"); pill.id = "pf-pill"; pill.type = "button"; pill.onclick = function () { showScreen(true); goFull(); }; document.body.appendChild(pill); }
+      pill.textContent = (st.kind === "break" ? "☕ " : "🎯 ") + fmt(left()) + (st.paused ? " · pauză" : "");
+    } else if (pill) { pill.remove(); pill = null; }
+    if (screen) {
+      if (st && ui.view !== "run") buildRun();
+      if (!st && ui.view !== "end") buildEnd();
+      if (st) {
+        var l = left(), p = st.total ? 1 - l / st.total : 0, C = 2 * Math.PI * 112;
+        ui.time.textContent = fmt(l);
+        ui.label.textContent = st.paused ? "Pauză" : st.kind === "break" ? "Pauză scurtă" : "Focus";
+        ui.arc.setAttribute("stroke-dasharray", C); ui.arc.setAttribute("stroke-dashoffset", C * Math.max(0, Math.min(1, p)));
+        ui.arc.setAttribute("stroke", st.kind === "break" ? "url(#pfb)" : "url(#pfg)");
+        ui.task.textContent = st.kind === "break" ? "Ridică-te, bea apă, privește departe 🌿" : st.task ? st.task.title : "Concentrare profundă";
+        ui.meta.textContent = st.paused ? "În pauză · apasă ▶ sau Spațiu ca să continui" : "până la " + hm(st.endAt) + " · " + minWord(st.minutes || Math.round(st.total / 60000)) + " în total";
+        ui.play.textContent = st.paused ? "▶" : "⏸";
+        ui.brandSub.textContent = st.kind === "break" ? "· pauză" : st.setStatus ? "· colegii te văd „Concentrat”" : "";
+        ui.stopB.style.display = "";
+      } else ui.brandSub.textContent = "";
+      ui.fsb.textContent = document.fullscreenElement ? "🗗 Ieși din ecran complet" : "⛶ Ecran complet";
+    }
+    var t = st ? (st.kind === "break" ? "☕ " : "🎯 ") + fmt(left()) + " · " : "";
+    var base = document.title.replace(/^(🎯|☕) [\d:]+ · /, "");
+    if (t + base !== document.title) document.title = t + base;
+    lastTitle = t;
+  }
+  document.addEventListener("fullscreenchange", function () { render(); });
+  function tick() {
+    if (st && !st.paused && st.endAt <= now()) finish(true);
+    render();
+  }
+
+  // ---------- secțiunea din 5 min Relax ----------
+  function streak(h) {
+    var days = {}; h.forEach(function (x) { if (x.kind === "focus" && (x.minutes || 0) > 0) days[dayKey(x.start)] = 1; });
+    var n = 0, d = new Date(); if (!days[dayKey(d)]) d.setDate(d.getDate() - 1);
+    while (days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function relaxView() {
+    var box = el("div", "pf-relax");
+    var hero = el("div", "pf-hero");
+    var ht = el("div"); ht.appendChild(el("h3", "", "🎯 Focus"));
+    ht.appendChild(el("p", "", "Un singur task, un singur timer. Ecran complet cu timpul care scade, sunete și fundaluri liniștitoare, iar colegii văd că ești concentrat."));
+    hero.appendChild(ht);
+    if (st) hero.appendChild(btn("Deschide sesiunea · " + fmt(left()), function () { showScreen(true); goFull(); }, "pf-pri"));
+    box.appendChild(hero);
+    if (!st) {
+      var f = setupForm(function (o) { if (window.__plRelaxClose) window.__plRelaxClose(); start(o); });
+      f.style.marginTop = "6px";
+      box.appendChild(f);
+    }
+    var stats = el("div"); box.appendChild(stats);
+    loadHist().then(function (h) {
+      var foc = h.filter(function (x) { return x.kind === "focus"; });
+      var today = foc.filter(function (x) { return dayKey(x.start) === dayKey(now()); });
+      var wk = new Date(); wk.setHours(0, 0, 0, 0); wk.setDate(wk.getDate() - ((wk.getDay() + 6) % 7));
+      var week = foc.filter(function (x) { return new Date(x.start) >= wk; });
+      var sum = function (l) { return l.reduce(function (a, x) { return a + (x.minutes || 0); }, 0); };
+      var kp = el("div", "pf-kpis");
+      [[minWord(sum(today)), "azi"], [Math.round(sum(week) / 6) / 10 + " h", "săptămâna aceasta"], [streak(foc) + (streak(foc) === 1 ? " zi" : " zile"), "serie de zile cu focus"], [foc.length, "sesiuni în total"]].forEach(function (k) {
+        var d = el("div", "pf-kpi"); d.appendChild(el("b", "", String(k[0]))); d.appendChild(el("span", "", k[1])); kp.appendChild(d);
+      });
+      stats.appendChild(kp);
+      stats.appendChild(el("div", "pf-lbl", "Ultimele 7 zile"));
+      var wkEl = el("div", "pf-week"), vals = [];
+      for (var i = 6; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); vals.push({ d: d, m: sum(foc.filter(function (x) { return dayKey(x.start) === dayKey(d); })) }); }
+      var mx = Math.max.apply(null, vals.map(function (v) { return v.m; }).concat([30]));
+      vals.forEach(function (v) {
+        var c = el("div"), bar = el("i"); bar.style.height = (v.m / mx * 80) + "%"; bar.title = minWord(v.m);
+        c.appendChild(el("span", "", v.m ? String(v.m) : "")); c.appendChild(bar); c.appendChild(el("span", "", ["Du", "Lu", "Ma", "Mi", "Jo", "Vi", "Sâ"][v.d.getDay()]));
+        wkEl.appendChild(c);
+      });
+      stats.appendChild(wkEl);
+      var byTask = {};
+      foc.forEach(function (x) { if (x.task_title) byTask[x.task_title] = (byTask[x.task_title] || 0) + (x.minutes || 0); });
+      var tops = Object.keys(byTask).sort(function (a, b) { return byTask[b] - byTask[a]; }).slice(0, 5);
+      if (tops.length) {
+        stats.appendChild(el("div", "pf-lbl", "Pe ce ai stat cel mai mult în focus"));
+        var tl = el("div", "pf-hist");
+        tops.forEach(function (t) { var r = el("div"); r.appendChild(el("span", "", t)); r.appendChild(el("b", "", minWord(byTask[t]))); tl.appendChild(r); });
+        stats.appendChild(tl);
+      }
+      if (foc.length) {
+        stats.appendChild(el("div", "pf-lbl", "Sesiunile recente"));
+        var hl = el("div", "pf-hist");
+        foc.slice(-6).reverse().forEach(function (x) {
+          var r = el("div");
+          r.appendChild(el("span", "", new Date(x.start).toLocaleDateString("ro-RO", { day: "numeric", month: "short" }) + " " + hm(x.start) + " · " + (x.task_title || "fără task")));
+          r.appendChild(el("b", "", minWord(x.minutes || 0) + (x.rating ? " · " + "⭐".repeat(x.rating) : "") + (x.completed ? "" : " (oprită)")));
+          hl.appendChild(r);
+        });
+        stats.appendChild(hl);
+      }
+    });
+    // cine e în focus acum, din toată echipa
+    q({ table: "members", action: "select" }).then(function (rows) {
+      var list = rows.filter(function (m) { return m.id !== SHARED && m.status_kind === "focus" && (!m.status_until || new Date(m.status_until) > new Date()); });
+      var w = el("div"); w.appendChild(el("div", "pf-lbl", "Colegi în focus acum"));
+      var who = el("div", "pf-who");
+      if (!list.length) who.appendChild(el("span", "", "Nimeni deocamdată"));
+      list.forEach(function (m) { who.appendChild(el("span", "", "🎯 " + m.full_name + (m.status_until ? " · până la " + hm(m.status_until) : ""))); });
+      w.appendChild(who); box.appendChild(w);
+    }).catch(function () { /* ignorat */ });
+    return box;
+  }
+
+  // ---------- pornire ----------
+  load();
+  setInterval(tick, 250);
+  window.__plFocus = {
+    open: openSetup,
+    start: start,
+    show: function () { showScreen(true); goFull(); },
+    relaxView: relaxView,
+    info: function () { return st ? { kind: st.kind, left: fmt(left()), paused: st.paused, endAt: st.endAt, task: st.task } : null; },
+    _finish: finish
+  };
+  // sesiune rămasă de dinainte de reîncărcare: dacă a expirat, o încheiem; altfel apare butonul flotant
+  if (st && !st.paused && st.endAt <= now()) { setTimeout(function () { finish(true); }, 1500); }
+  render();
 })();
 
 </script></body></html>

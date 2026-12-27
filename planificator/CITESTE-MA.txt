@@ -24,7 +24,36 @@ DESIGN ȘI MOD ZI / NOAPTE
   săgețile schimbă săptămâna), iar „Activitate” arată cât s-a finalizat din taskurile cu termen săptămâna aceasta.
   Ambele țin cont de filtrul din dreapta sus: Ale mele / Echipele mele / Toate.
 
-FUNCȚII NOI (versiunea aceasta) — AVENTURA LA BIROU (5 MIN RELAX)
+FUNCȚII NOI (versiunea aceasta) — FOCUS
+- Pe Dashboard, lângă „Ale mele / Echipele mele / Toate”, este butonul „🎯 Focus”. Îl apeși, alegi
+  cât timp stai în focus (15, 25, 45, 60, 90 de minute sau orice alt număr de minute) și, opțional,
+  taskul la care lucrezi. Apoi apeși „Pornește focusul”.
+- Sesiunea pornește în ECRAN COMPLET, cu timpul care scade într-un cerc mare, numele taskului și
+  butoanele ⏸ pauză (sau tasta Spațiu), −5 / +5 minute și „✕ Oprește”. „🧘 Mod zen” ascunde panoul
+  de jos; „— Micșorează” te întoarce în planificator, iar timpul continuă într-un buton din josul
+  ecranului (și în titlul ferestrei). Pe Dashboard butonul arată și el timpul rămas.
+- STATUSUL SE SCHIMBĂ AUTOMAT în „🎯 Concentrat (nu deranja)” până la ora de final, iar toți colegii
+  îl văd în „Echipa acum” (și în Aventura la birou). Dacă alegi să arăți taskul, colegii văd și
+  „Focus: <numele taskului>”. La final (sau când oprești sesiunea) revine statusul de dinainte,
+  doar dacă între timp nu l-ai schimbat tu de mână. Opțiunea se poate debifa la pornire.
+- Panoul de jos: subtaskurile taskului ales (le poți bifa direct de aici), sesiunile tale de azi și
+  „atmosfera”: sunet de fundal generat în browser (ploaie, valuri, zgomot maro sau alb, cu volum),
+  fundaluri animate (Aurora, Apus, Ceață, Pădure, Noapte) și efecte (stele, ploaie, ninsoare, licurici).
+- La final se aude un sunet scurt, poți nota cât de bine te-ai concentrat (1–5 ⭐), poți lua o pauză
+  de 5 minute (statusul devine „În pauză”), poți porni încă o sesiune sau poți marca taskul ca gata.
+  Un task „De făcut” ales pentru focus trece automat „În lucru” (opțiune care se poate debifa).
+- 5 min Relax are o secțiune nouă, „🎯 Focus”, de unde poți porni o sesiune la fel și unde vezi:
+  minute de focus azi și săptămâna aceasta, seria de zile cu focus, graficul ultimelor 7 zile,
+  taskurile pe care ai stat cel mai mult, sesiunile recente și colegii care sunt în focus acum.
+- Istoricul fiecăruia se salvează în folderul comun, în „focus/<id>.json”. O sesiune pornită
+  continuă și după ce reîncarci pagina (apare butonul cu timpul rămas; apeși pe el ca să revii în
+  ecran complet — browserul cere un click pentru ecran complet).
+- Secțiunea a fost construită după ideile și designul aplicației FocusSpace (timer cu inel, dock
+  care se ascunde, fundaluri „mesh”, efecte, evaluarea sesiunii, statistici). FocusSpace are nevoie
+  de server, de cont și de servicii externe (Supabase, Spotify, AI), așa că aici totul este refăcut
+  să meargă direct din folderul comun, fără internet. Nu are nevoie de fișiere suplimentare.
+
+FUNCȚII NOI (versiunea 8) — AVENTURA LA BIROU (5 MIN RELAX)
 - 5 min Relax are o secțiune nouă, „🏢 Aventura la birou”: biroul virtual al echipei, după harta
   „Starter kit” din WorkAdventure (spațiu de lucru, masa din mijloc, sala de ședințe, zona de relax,
   bucătăria și două camere de discuții), cu personajele Woka din WorkAdventure.
