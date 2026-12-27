@@ -24,7 +24,29 @@ DESIGN ȘI MOD ZI / NOAPTE
   săgețile schimbă săptămâna), iar „Activitate” arată cât s-a finalizat din taskurile cu termen săptămâna aceasta.
   Ambele țin cont de filtrul din dreapta sus: Ale mele / Echipele mele / Toate.
 
-FUNCȚII NOI (versiunea aceasta) — ATELIER FOTO (INSTRUMENTE UTILE)
+FUNCȚII NOI (versiunea aceasta) — EDITOR CANVAS (INSTRUMENTE UTILE)
+- În „Instrumente utile” este un instrument nou, „🎨 Editor Canvas”: creezi afișe, invitații,
+  diplome, anunțuri, postări, coperți, calendare, liste, planuri și prezentări, pornind de la
+  șabloane gata făcute sau de la o pagină goală. Merge fără internet; designurile nu pleacă nicăieri.
+- Ce știe: șabloane, text cu stiluri, forme, linii, desen liber, rame și colaje, imagini cu filtre
+  (și eliminarea fundalului uni), tabele, grafice, coduri QR, calendare, pictograme, straturi,
+  animații, mai multe pagini, prezentare pe tot ecranul (F5). „Tabele, date” → creare în serie:
+  lipești rânduri din Excel și fiecare rând devine o pagină (de exemplu, diplome cu nume diferite).
+  Din „Descarcă” exporți PNG, JPG, WebP, PDF, PSD sau video.
+- Apeși „Design nou”, alegi un șablon, lucrezi, apoi „Salvează în folderul comun” (sau Ctrl+S).
+  Designul apare în lista instrumentului, cu previzualizare, dimensiune și număr de pagini, pentru
+  toată echipa. Un clic pe el îl redeschide complet editabil (cu toate paginile și pozele).
+  Numele se pune automat după textul cel mai mare din design; îl poți schimba cu „Redenumește”.
+  Se poate arhiva sau șterge (merge în coșul de gunoi), ca la celelalte instrumente.
+- Dacă închizi editorul cu modificări nesalvate în folderul comun, planificatorul te întreabă.
+- Designurile se păstrează în folderul comun, în „instrumente/editor-canvas/” (pozele sunt incluse
+  în fișier). „Filă separată” deschide editorul singur; acolo se păstrează doar în browser, ca ciornă.
+- Biblioteca de imagini, fonturile adăugate și „Proiectele” din meniul editorului stau doar în
+  browserul de pe calculatorul tău; pentru echipă folosește „Salvează în folderul comun”.
+- Editorul este inclus în index.html, nu are nevoie de fișiere suplimentare. Din butonul „Fișiere”
+  al instrumentului poți descărca și varianta separată (editor.html) și ghidul lui.
+
+FUNCȚII NOI (versiunea 10) — ATELIER FOTO (INSTRUMENTE UTILE)
 - În „Instrumente utile” este un instrument nou, „🖼️ Atelier Foto”: editor de imagini cu straturi,
   care merge direct în planificator, fără internet (imaginile nu pleacă nicăieri).
 - Ce știe: straturi (cu măști, opacitate, moduri de îmbinare), text și forme, pensule, radieră,
