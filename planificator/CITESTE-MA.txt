@@ -24,7 +24,28 @@ DESIGN ȘI MOD ZI / NOAPTE
   săgețile schimbă săptămâna), iar „Activitate” arată cât s-a finalizat din taskurile cu termen săptămâna aceasta.
   Ambele țin cont de filtrul din dreapta sus: Ale mele / Echipele mele / Toate.
 
-FUNCȚII NOI (versiunea aceasta) — FOCUS
+FUNCȚII NOI (versiunea aceasta) — ATELIER FOTO (INSTRUMENTE UTILE)
+- În „Instrumente utile” este un instrument nou, „🖼️ Atelier Foto”: editor de imagini cu straturi,
+  care merge direct în planificator, fără internet (imaginile nu pleacă nicăieri).
+- Ce știe: straturi (cu măști, opacitate, moduri de îmbinare), text și forme, pensule, radieră,
+  clonare, umplere, degradeuri, selecții, decupare, redimensionare, rotire, ajustări de culoare și
+  filtre, istoric (Anulează / Refă). Deschide PNG, JPG, WebP, GIF, BMP, SVG, AVIF și PSD; din meniul
+  Fișier exportă în calculator PNG, JPG, WebP, PDF sau PSD.
+- Apeși „Deschide Atelier Foto”, deschizi o poză din calculator (meniul Fișier sau o tragi în pagină)
+  ori creezi o imagine nouă, lucrezi pe ea, apoi „Salvează în folderul comun” (sau Ctrl+S).
+  Imaginea apare în lista „Documente în folderul comun”, cu o previzualizare mică, dimensiunea și
+  numărul de straturi, pentru toată echipa. Un clic pe ea o redeschide cu toate straturile, ca să
+  poată fi modificată mai departe. Se poate redenumi, arhiva sau șterge (merge în coșul de gunoi).
+- Poți avea mai multe imagini deschise în file; fiecare filă se salvează ca imagine separată.
+  Dacă închizi editorul cu imagini nesalvate în folderul comun, planificatorul te întreabă înainte.
+- Imaginile se păstrează în folderul comun, în „instrumente/atelier-foto/”, în formatul „.atelier”
+  (păstrează straturile). „Filă separată” deschide editorul singur, fără salvare în folderul comun.
+- Limite: maximum 16000 px pe latură și 120 de megapixeli. La PSD, textul, formele și efectele
+  devin pixeli. În editor, scurtăturile Ctrl+N / Ctrl+T / Ctrl+W sunt Alt+N / Alt+T / Alt+W.
+- Editorul este inclus în index.html, nu are nevoie de fișiere suplimentare. Din butonul „Fișiere”
+  al instrumentului poți descărca și varianta separată (atelier-foto.html) și ghidul lui.
+
+FUNCȚII NOI (versiunea 9) — FOCUS
 - Pe Dashboard, lângă „Ale mele / Echipele mele / Toate”, este butonul „🎯 Focus”. Îl apeși, alegi
   cât timp stai în focus (15, 25, 45, 60, 90 de minute sau orice alt număr de minute) și, opțional,
   taskul la care lucrezi. Apoi apeși „Pornește focusul”.
