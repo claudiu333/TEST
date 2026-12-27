@@ -1,7 +1,8 @@
 PLANIFICATOR — SPAȚIU COMUN PE FOLDER DE REȚEA (fără server, fără instalare)
 
-1. Copiază index.html, atelier-pdf.js și unelte-pdf-ocr.js în același folder de pe discul partajat,
-   de exemplu X:\Planificator (ultimele două sunt pentru Atelier PDF).
+1. Copiază toate fișierele din arhivă (index.html, atelier-pdf.js, unelte-pdf-ocr.js, jocuri-tic80.js
+   și fișierele .txt) în același folder de pe discul partajat, de exemplu X:\Planificator.
+   atelier-pdf.js și unelte-pdf-ocr.js sunt pentru Atelier PDF, jocuri-tic80.js pentru jocurile TIC-80.
    Nu deschide fișierul din Desktop sau din arhiva descărcată: trebuie să fie pe folderul comun.
 2. Deschide index.html cu Google Chrome sau Microsoft Edge (nu cu Firefox).
 3. Prima dată alegi folderul comun („Alege folderul comun”). Toți trebuie să aibă drept de scriere.
@@ -22,7 +23,24 @@ DESIGN ȘI MOD ZI / NOAPTE
   săgețile schimbă săptămâna), iar „Activitate” arată cât s-a finalizat din taskurile cu termen săptămâna aceasta.
   Ambele țin cont de filtrul din dreapta sus: Ale mele / Echipele mele / Toate.
 
-FUNCȚII NOI (versiunea aceasta) — ATELIER PDF
+FUNCȚII NOI (versiunea aceasta) — JOCURI TIC-80 ÎN 5 MIN RELAX
+- 5 min Relax > Mini jocuri are acum, sub jocurile de până acum, două secțiuni noi cu cartușele consolei
+  virtuale TIC-80, fiecare cu imagine din joc, autor și descriere:
+  • Jocuri TIC-80: Tetris (AlKau) și Quest for Glory (Deck), un roguelike prin temnițe.
+  • Demo-uri TIC-80: Modele 3D, Demo 3D, Foc, Bunnymark, Demo muzical, Efecte sonore, Palete de culori,
+    Modele de umplere, Fontul consolei, Biți pe pixel, Benchmark (atenție: lumini intermitente), Hello World.
+- Taste: săgeți = direcții, Z = A, X = B, A = X, S = Y. Esc deschide meniul consolei
+  (continuă, repornește jocul). „⛶ Ecran complet” și „← Înapoi la jocuri” merg ca la celelalte jocuri.
+  Dacă tastele nu răspund, dă un click în joc. Animalul primește XP după 2 minute de joc.
+- FIȘIER: jocurile au nevoie de jocuri-tic80.js lângă index.html (consola TIC-80 + cartușele, 1,6 MB).
+  Se încarcă doar când pornești un joc TIC-80. Fără el, jocul spune ce fișier lipsește; restul merge normal.
+  Totul rulează local, fără internet. Recordurile din joc nu se păstrează după închidere.
+- Sunt toate cartușele din sursa TIC-80 scrise în Lua. Celelalte demo-uri din sursă (JavaScript, Python,
+  Ruby, Wren, Squirrel, Janet, Scheme, Fennel, MoonScript etc.) sunt același „Hello World” rescris în alte
+  limbaje și ar fi cerut câte un interpretor în plus, așa că nu le-am inclus a doua oară.
+- Licențe și autori: LICENTE-TIC80.txt (TIC-80 are licență MIT).
+
+FUNCȚII NOI (versiunea 6) — ATELIER PDF
 - FIȘIERE: pe lângă index.html, în același folder trebuie să stea și atelier-pdf.js și unelte-pdf-ocr.js
   (sunt în arhivă). Fără ele planificatorul merge normal, doar Atelier PDF spune ce fișier lipsește.
   Se încarcă doar când deschizi Atelier PDF, așa că planificatorul pornește la fel de repede.
