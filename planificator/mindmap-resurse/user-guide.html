@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ghid de utilizare — MindMap Studio</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #18181b; --muted: #71717a; --accent: #6366f1;
+    --border: #e4e4e7; --code-bg: #f4f4f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a0a0a; --fg: #fafafa; --muted: #a1a1aa; --accent: #818cf8;
+      --border: #27272a; --code-bg: #18181b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.65; font-size: 16px; padding: 2rem 1.25rem 4rem;
+  }
+  main { max-width: 48rem; margin: 0 auto; }
+  header.page-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: var(--bg); z-index: 1;
+  }
+  header.page-header a.back { font-size: 0.875rem; color: var(--accent); text-decoration: none; }
+  header.page-header a.back:hover { text-decoration: underline; }
+  header.page-header .brand { font-size: 0.875rem; color: var(--muted); }
+  h1 { font-size: 1.9rem; margin: 0 0 1rem; letter-spacing: -0.02em; }
+  h2 { font-size: 1.35rem; margin: 2.25rem 0 0.75rem; letter-spacing: -0.01em;
+       padding-top: 0.5rem; border-top: 1px solid var(--border); }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+  h2 a.anchor, h3 a.anchor { scroll-margin-top: 4rem; }
+  h2[id], h3[id] { scroll-margin-top: 4rem; }
+  p, ul, ol { margin: 0 0 1rem; }
+  ul, ol { padding-left: 1.5rem; }
+  li { margin-bottom: 0.35rem; }
+  a { color: var(--accent); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 0.25rem; font-size: 0.9em;
+  }
+  pre {
+    background: var(--code-bg); padding: 0.9rem 1rem; border-radius: 0.5rem;
+    overflow-x: auto; font-size: 0.875rem; line-height: 1.5;
+  }
+  pre code { background: transparent; padding: 0; }
+  blockquote { border-left: 3px solid var(--accent); padding: 0.1rem 1rem; margin: 1rem 0; color: var(--muted); }
+  table { border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; width: 100%; }
+  th, td { border: 1px solid var(--border); padding: 0.4rem 0.7rem; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+<header class="page-header">
+<a href="../index.html" class="back">← Înapoi la MindMap Studio</a>
+<span class="brand">MindMap Studio</span>
+</header>
+<h1 id="mindmap-studio--ghid-de-utilizare">MindMap Studio — Ghid de utilizare</h1>
+<p>O aplicație de hărți mentale care lucrează local, fără internet — o alternativă proprie la Corel/Mindjet
+MindManager. Hărțile stau în browser (IndexedDB) și pe disc; nu există conturi și nici telemetrie.</p>
+<p>Ghidul descrie ediția offline: tot ce găsești în bara de instrumente, de sus în jos.</p>
+<hr>
+<h2 id="primii-pași">Primii pași</h2>
+<ol>
+<li>Deschide <code>index.html</code> (dublu clic sau din aplicația ta locală). Nu trebuie instalat nimic.</li>
+<li>La prima pornire ajungi pe <a href="#ecranul-start">ecranul Start</a>: scrii un subiect, lipești o schiță, deschizi o
+pânză goală sau alegi un șablon.</li>
+<li>După ce s-a deschis o hartă ești în editor — dă clic pe subiecte și încearcă.</li>
+</ol>
+<p>Totul se salvează automat în browser pe măsură ce lucrezi. Ultima hartă deschisă și panourile laterale
+deschise revin data viitoare. Cu <strong>⌂ Start</strong> din bara de instrumente te întorci oricând la ecranul Start.</p>
+<p><strong>Limba.</strong> Interfața pornește în română. O schimbi din <strong>Setări → Limbă</strong> (Română / English); aplicația se
+reîncarcă o dată, iar hărțile rămân neatinse. Textele pe care le-ai scris tu nu se traduc.</p>
+<hr>
+<h2 id="ecranul-start">Ecranul Start</h2>
+<p>Apare când nu e deschisă nicio hartă sau când apeși <strong>⌂ Start</strong>. Bara din stânga schimbă secțiunea:</p>
+<ul>
+<li><strong>Start</strong> — trei moduri de a face o hartă: <strong>Scrie un subiect</strong>, <strong>Lipește o schiță</strong> (indentarea sau
+nivelurile <code>#</code> dau ierarhia) sau <strong>Pânză goală</strong>. Dedesubt sunt hărțile <strong>recente</strong> și câteva <strong>șabloane</strong>.</li>
+<li><strong>Toate hărțile</strong> — biblioteca întreagă, sub formă de carduri sau listă, sortată după ultima editare, nume sau mărime,
+cu o <strong>casetă de căutare</strong> după titlu. Miniatura fiecărui card arată ramurile reale ale hărții. Meniul
+<strong>⋯</strong> deschide, redenumește, duplică, exportă, <strong>fixează</strong> sau șterge harta. Hărțile <strong>fixate</strong> (★) stau
+mereu în capul listei.</li>
+<li><strong>Recente</strong> — hărțile grupate după ultima editare (Azi / Ieri / Mai devreme în această săptămână / Luna
+aceasta / Mai vechi).</li>
+<li><strong>Șabloane</strong> — toate <a href="#%C8%99abloane">șabloanele</a>, cu miniatură, număr de noduri și previzualizarea ramurilor.</li>
+<li><strong>Exemple</strong> — <a href="#exemple">hărți gata lucrate</a>.</li>
+<li><strong>Aranjări</strong> — deschide o hartă goală direct într-o <a href="#aranjare">aranjare</a> (pe două părți, organigramă,
+radială, cronologie, os de pește, grilă, acolade…) sau cu un cadru de diagramă (ceapă, pâlnie, Venn).</li>
+<li><strong>Importă</strong> — trage sau alege fișiere în orice <a href="#import">format acceptat</a>. Poți lăsa fișiere și pe orice
+altă pagină a ecranului Start.</li>
+<li><strong>Învață</strong> — câteva principii ale hărților mentale și cartea însoțitoare (în engleză).</li>
+<li><strong>Coș de gunoi</strong> — hărțile șterse, până le restaurezi sau le ștergi definitiv.</li>
+<li><strong>Despre</strong> — ce este aplicația, cum rămân datele locale, <strong>cartea</strong> (<em>Thinking in Maps</em>, PDF și EPUB, în
+engleză) și acest ghid.</li>
+</ul>
+<p>Apasă <strong>Ctrl+K</strong> (⌘K pe Mac) oriunde pe ecranul Start pentru <strong>paleta de comenzi</strong>: scrii câteva litere din
+numele hărții sau al acțiunii, apoi Enter.</p>
+<hr>
+<h2 id="bara-de-instrumente">Bara de instrumente</h2>
+<p>Are două rânduri. Primul ține de document:</p>
+<table>
+<thead>
+<tr>
+<th>Buton</th>
+<th>Ce face</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Start</strong></td>
+<td>Înapoi la ecranul Start</td>
+</tr>
+<tr>
+<td><strong>Anulează / Refă</strong></td>
+<td>Un pas înapoi sau înainte prin modificări</td>
+</tr>
+<tr>
+<td><strong>(lista de hărți)</strong></td>
+<td>Trece la altă hartă din <a href="#biblioteca-de-h%C4%83r%C8%9Bi">bibliotecă</a></td>
+</tr>
+<tr>
+<td><strong>+ Nou…</strong></td>
+<td>Hartă nouă dintr-un <a href="#%C8%99abloane">șablon</a> sau exemplu</td>
+</tr>
+<tr>
+<td><strong>Caută în toate hărțile</strong></td>
+<td>Caută în întreaga bibliotecă</td>
+</tr>
+<tr>
+<td><strong>Mod doar citire</strong></td>
+<td>Te uiți fără să schimbi nimic (plierea ramurilor merge în continuare)</td>
+</tr>
+<tr>
+<td><strong>Ecran complet</strong></td>
+<td>Ascunde browserul din jurul aplicației</td>
+</tr>
+<tr>
+<td><strong>🔍 Caută</strong></td>
+<td>Deschide <a href="#caut%C4%83-%C8%99i-%C3%AEnlocuie%C8%99te">Caută și înlocuiește</a> (<code>Ctrl+F</code>, sau <code>/</code> fără subiect selectat)</td>
+</tr>
+<tr>
+<td><strong>Exportă</strong></td>
+<td>Salvează harta în orice format — vezi <a href="#export">Export</a></td>
+</tr>
+<tr>
+<td><strong>Mai mult</strong></td>
+<td>Deschide și salvează fișiere, <a href="#modul-prezentare">prezintă</a>, duplică sau șterge harta, lipește o schiță, copiază, <a href="#copie-de-siguran%C8%9B%C4%83-%C8%99i-restaurare">copie de siguranță</a>, setări, comenzi rapide</td>
+</tr>
+</tbody></table>
+<p>Al doilea ține de pânză:</p>
+<table>
+<thead>
+<tr>
+<th>Meniu</th>
+<th>Ce conține</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Panouri</strong></td>
+<td>Panourile laterale: <a href="#panoul-structur%C4%83">structura</a>, hărți, <a href="#panoul-informa%C8%9Bii-subiect">informații subiect</a>, notă, <a href="#indexul-de-marcaje-%C8%99i-etichete">index</a>, <a href="#filtrul-avansat">filtrul avansat</a>, stiluri, relații, statistici, <a href="#istoricul-versiunilor">istoric</a>, agendă, inbox, tablă, diapozitive</td>
+</tr>
+<tr>
+<td><strong>Vizualizare</strong></td>
+<td>Încadrare, ecran complet, echilibrare, <a href="#restr%C3%A2nge-%C8%99i-extinde">restrânge / extinde</a>, <a href="#eviden%C8%9Biaz%C4%83-o-ramur%C4%83">evidențiere</a>, intrare în subiect, izolare, tur ghidat, aliniere și distribuire, <a href="#numerotare-automat%C4%83">numerotare</a>, <a href="#rela%C8%9Bii-contururi-%C8%99i-explica%C8%9Bii">salturi de linie</a>, legendă, vizualizări salvate</td>
+</tr>
+<tr>
+<td><strong>Inserează</strong></td>
+<td>Bilețele, grupuri, rezumate, fragmente de hartă, șabloane, forme, surse de oglindire</td>
+</tr>
+<tr>
+<td><strong>Pânză</strong></td>
+<td>Comutatorul <strong>Aranjare liberă (tablă albă)</strong> și <strong>Temă, designuri și cadru de diagramă…</strong>, care deschide <a href="#panoul-informa%C8%9Bii-subiect">proprietățile hărții</a>: temă, <a href="#aranjare">aranjare</a>, fundal, designuri predefinite, conectori, fonturi</td>
+</tr>
+</tbody></table>
+<p>Orice meniu se poate folosi <strong>numai de la tastatură</strong>: îl deschizi cu <strong>↓</strong>, te miști cu <strong>↑ ↓ Home End</strong>,
+rulezi cu <strong>Enter</strong>, închizi cu <strong>Esc</strong>. Pe telefon, meniurile se deschid de jos, pe toată lățimea.</p>
+<p>Oriunde în editor, <strong>Ctrl+K</strong> deschide <strong>paleta de comenzi</strong>, din care rulezi orice acțiune (prezintă,
+exportă, comută un panou, schimbă aranjarea, grupează o ramură…). Paleta listează și celelalte hărți ca
+<strong>Treci la harta: …</strong> (cele din dosare apar ca <em>dosar / hartă</em>).</p>
+<hr>
+<h2 id="editarea-hărții">Editarea hărții</h2>
+<p>De la tastatură, la fel ca în MindManager:</p>
+<ul>
+<li><strong>Enter</strong> — adaugă un subiect pe același nivel</li>
+<li><strong>Tab</strong> — adaugă un subiect-copil</li>
+<li><strong>Ctrl+Enter</strong> — adaugă un copil la subiectul selectat</li>
+<li><strong>Delete</strong> — șterge imediat subiectul cu tot cu ramură (sau toate subiectele selectate, într-un singur pas).
+Apare un mesaj cu <strong>Anulează</strong>; merge și Ctrl+Z. Șterge și o relație, un contur, un rezumat, o explicație
+sau o formă selectată</li>
+<li><strong>Începe să scrii</strong> pe un subiect selectat — se deschide pentru editare și înlocuiește textul vechi</li>
+<li><strong>Dublu clic</strong> sau <strong>F2</strong> — editează textul pe loc, pornind de la cel existent</li>
+<li><strong>Ctrl + B / I / U</strong> — în timpul editării: aldin / cursiv / subliniat</li>
+<li><strong>Ctrl+K</strong> — deschide <a href="#bara-de-instrumente">paleta de comenzi</a></li>
+<li><strong>← / → / ↑ / ↓</strong> — mută selecția prin arbore (← părinte, → copil, ↑↓ frați). În <strong>🧲 Aranjare liberă</strong>,
+<strong>Ctrl + săgeți</strong> mută subiectul cu câte 10 px</li>
+<li><strong>Trage</strong> un nod peste altul — îi schimbă părintele. Lăsat pe marginea de sus sau de jos, îl așază înainte
+sau după; lângă o ramură principală de pe cealaltă parte, trece pe acea parte</li>
+<li><strong>Trage și ține Shift când lași pe pânza goală</strong> — desprinde ramura ca subiect liber (cu Shift apăsat de la
+început desenezi o casetă de selecție). <strong>Ctrl + tragere pe un subiect</strong> — pune acolo o <em>copie</em> a ramurii</li>
+<li><strong>Ctrl+C</strong> — copiază ramura selectată (sau toate ramurile selectate); <strong>Ctrl+Shift+V</strong> — le lipește sub
+selecție. Ramurile copiate se păstrează între hărți și după reîncărcare. <strong>Ctrl+D</strong> duplică ramura</li>
+<li><strong>Ctrl+Shift+↑ / ↓</strong> — mută subiectul mai sus / mai jos între frați</li>
+<li><strong>Alt+Shift+← / →</strong> — urcă / coboară subiectul un nivel</li>
+<li><strong>Ctrl+Shift+1…9</strong> — stabilește prioritatea sarcinii</li>
+<li><strong>Ctrl+V</strong> (cu un subiect selectat, fără să scrii) — <a href="#lipire-inteligent%C4%83">lipire inteligentă</a></li>
+<li><strong>Ctrl + + / − / 0</strong> — mărește / micșorează / revine la 100%; <strong>Shift+1 / Shift+2</strong> — încadrează toată harta
+/ selecția</li>
+<li><strong>Alt + ← / →</strong> — înapoi / înainte prin subiectele vizitate, inclusiv între hărți</li>
+<li><strong>Ctrl+Z / Ctrl+Shift+Z</strong> (sau Ctrl+Y) — anulează / refă</li>
+<li><strong>Clic dreapta</strong> pe un nod — meniul complet (adaugă, șterge, rezumat, link, desprinde, blochează poziția).
+Același meniu se deschide din butonul <strong>Mai mult…</strong> al barei de acțiuni de lângă nod. Dacă ramura are sarcini
+cu date, meniul oferă și <strong>mutarea datelor</strong> din toată ramura cu −1 săptămână / −1 zi / +1 zi / +1 săptămână
+/ +1 lună, într-un singur pas</li>
+<li><strong>Sortează copiii</strong> (Ctrl+K) — <strong>A → Z</strong>, după <strong>prioritate</strong>, <strong>termen</strong> sau <strong>progres</strong></li>
+<li>Pe ecran tactil, <strong>ține apăsat pe pânză</strong> pentru meniul pânzei</li>
+</ul>
+<p>Modificările de pe pânză intră în modelul hărții, deci structura, exporturile și salvarea automată sunt mereu
+la zi.</p>
+<h3 id="panoul-informații-subiect">Panoul Informații subiect</h3>
+<p>Selectează un nod și deschide <strong>ℹ Informații subiect</strong> ca să vezi și să editezi totul despre el. Panoul are
+trei file: <strong>Detalii</strong> (categorii, marcaje, etichete, progres, date, atașamente, linkuri), <strong>Stil</strong> (formă,
+umplere, chenar, font, autocolante) și <strong>Note</strong> (editorul de note, cu <strong>Deschide în panou</strong> pentru mai mult
+loc). Treci între file cu <strong>←/→</strong> și <strong>Home/End</strong>. Butonul <strong>›</strong> îl minimizează într-o bandă îngustă; clicul pe
+ℹ îl readuce. <strong>Trage de marginea stângă</strong> ca să-l redimensionezi. Antetul arată calea subiectului și câteva
+date: număr, adâncime, câți copii are, mărimea notei și când a fost creat și editat ultima oară.</p>
+<p><strong>Lățimea textului.</strong> Cursorul din fila <strong>Stil</strong> stabilește cât se lățește un subiect înainte ca textul să
+treacă pe rândul următor; capătul din dreapta înseamnă <em>fără limită</em>. La un subiect selectat mai înalt poți
+trage și de <strong>mânerul subțire de pe marginea dreaptă</strong>, direct pe pânză.</p>
+<p><strong>Editează mai multe subiecte deodată.</strong> Le alegi cu <strong>Shift/Ctrl + clic</strong> sau cu <strong>Shift + tragere</strong> pe o zonă
+goală. Panoul trece în modul grup: <strong>forma, umplerea, chenarul, fontul, progresul, datele și prioritatea</strong> se
+aplică tuturor, iar o singură anulare le readuce. <strong>Marcajele și etichetele</strong> au trei stări: <em>aprins</em> — le au
+toate, <em>întrerupt, cu „+”</em> — doar unele, <em>stins</em> — niciunul. Unde valorile diferă, câmpul arată <strong>Mixt</strong>, ca să
+nu suprascrii ceva fără să vrei. Notele, autocolantele, atașamentele și linkurile se editează câte un subiect.</p>
+<p><strong>Proprietățile hărții.</strong> Fără nimic selectat, panoul arată <strong>Harta</strong>: titlul, <strong>tema</strong>, <strong>aranjarea</strong> (o
+galerie cu miniaturi), <strong>fundalul</strong> (culoare sau imagine), <strong>culoarea de accent</strong> și <strong>salturile de linie</strong>,
+peste o scurtă <strong>privire de ansamblu</strong>. <strong>Design</strong> aplică o presetare completă dintr-un clic. <strong>Mai multe opțiuni
+de stil</strong> conține <strong>Conectori</strong> (Organic / Curbat / În unghi drept / Drept), <strong>Grosimea ramurilor</strong>, <strong>Fontul de
+bază</strong> și <strong>Mărimea textului</strong> (Compact 0,85× / Confortabil 1× / Mare 1,2×). <strong>Accentul</strong> colorează implicit
+relațiile și contururile. Dacă harta are un <strong>cadru de diagramă</strong>, apare și secțiunea <strong>Cadru</strong> (inele sau
+etape, culoare, eliminare).</p>
+<ul>
+<li><strong>Nota</strong> — un editor cu formatare vizibilă: aldin, cursiv, tăiat, liste, titluri, evidențiere, cod, listă de
+verificare, link, imagine, tabel. O imagine de la o adresă web apare ca link, așa că deschiderea notei nu
+contactează niciun server. Nota se păstrează ca <strong>Markdown</strong>, deci trece curat în orice export. Subiectele cu
+notă arată 📝: treci cu mouse-ul ca s-o vezi, dă clic ca s-o deschizi. <strong>Verificarea ortografică</strong> se pornește
+din meniul Vizualizare.</li>
+<li><strong>Categorii</strong> — câte un rând pentru <strong>Prioritate</strong>, <strong>Stare</strong> (puncte colorate), <strong>Dispoziție</strong> (🙂 😐 🙁) și <strong>Vot</strong> (👍 👎). Un subiect
+are cel mult o valoare pe rând: clic ca s-o pui, <strong>✕</strong> ca s-o ștergi. Prioritatea arată primele trei niveluri,
+iar restul (4–9) se deschid cu butonul de mai multe. Aceleași rânduri apar la butonul <strong>⚑</strong> de lângă
+subiectul selectat.</li>
+<li><strong>Marcaje</strong> — clic pe un marcaj (✅ ❗ ⭐ 🚩 …) ca să-l pui sau să-l scoți; îl poți și <strong>trage pe un subiect</strong> de
+pe pânză. <strong>Găsește un marcaj…</strong> caută în toată biblioteca de 49. Marcajele din același grup (Prioritate,
+Stare, Dispoziție, Vot) se înlocuiesc unul pe altul. Rândul <strong>Sugerate:</strong> propune marcaje după textul subiectului
+(„urgent” → ❗, „risc” → 🚩, „idee” → 💡).</li>
+<li><strong>Autocolante</strong> — ilustrații incluse (stea, inimă, steag, idee, avertizare, rachetă, ceas…). Autocolantul
+devine <a href="#imagini">imaginea</a> nodului și apare în toate exporturile.</li>
+<li><strong>Etichete</strong> — scrie o etichetă și apasă <strong>Enter</strong> (se completează din cele existente); <strong>✕</strong> o scoate. În
+panoul <strong>Marcaje și etichete</strong> poți <strong>redenumi</strong> o etichetă (dacă scrii numele uneia existente, se <strong>unesc</strong>),
+o poți <strong>șterge</strong> de la toate subiectele sau îi poți da o <strong>culoare</strong> care colorează toate subiectele ei.</li>
+<li><strong>Progres</strong> — butoanele <strong>0 / 25 / 50 / 75 / 100</strong> (✕ îl șterge, iar subiectul nu mai e sarcină). Pe marginea
+stângă a subiectului apare la trecerea mouse-ului o <strong>casetă de bifat</strong>: <em>fără sarcină → de făcut → gata</em>.
+Pe nod se vede un mic <strong>cerc de progres</strong>; clicul pe el trece la treapta următoare. <strong>Părinții se calculează
+singuri</strong> din copii (de exemplu <em>75% · 1/2</em>) și nu se pot edita direct.</li>
+<li><strong>Date</strong> — <strong>Început</strong> și <strong>Termen</strong>. Pe nod apare <strong>📅</strong>, <strong>roșu când termenul e depășit</strong>. Poți scrie data în
+cuvinte, apoi <strong>Enter</strong>: <code>azi</code>, <code>mâine</code>, <code>luni</code>, <code>peste 3 zile</code>, <code>14 martie</code>, <code>+7d</code>, <code>+2w</code>, <code>+1m</code>,
+<code>31.12.2026</code> sau <code>2026-12-31</code>. Merg și formele din engleză (<code>tomorrow</code>, <code>next fri</code>). Dacă data nu e înțeleasă,
+câmpul se înroșește și păstrează valoarea veche. <strong>📅</strong> de lângă câmp deschide calendarul.</li>
+<li><strong>Prioritate</strong> — <strong>1–9</strong>, din rândul de sus sau cu <strong>Ctrl+Shift+1…9</strong>; pe nod apare o mică etichetă colorată.</li>
+<li><strong>Atașamente</strong> — <strong>Atașează fișier</strong> pune orice fișier de până la 5 MB în hartă; <strong>📎</strong> arată câte sunt.
+Fișierele stau în hartă și merg cu exportul <code>.json</code>; nimic nu se încarcă nicăieri.</li>
+<li><strong>Stil</strong> — <strong>formă</strong> (casetă, rotunjit, pastilă, romb = decizie, oval = început/sfârșit, paralelogram =
+intrare/ieșire, hexagon = pregătire, cilindru = depozit de date, trapez = operație manuală, octogon = stop,
+document = raport, balon = adnotare, stea = evidențiere, nor = idee), <strong>umplere</strong>, <strong>chenar</strong>, <strong>aldin</strong>,
+<strong>font</strong>, mărime și culori proprii pentru text, umplere și ramură. Mai sunt <strong>nuanța din culoarea ramurii</strong>,
+<strong>gradientul</strong>, <strong>umbra</strong> și <strong>Imagine de umplere…</strong>. Butoanele aprinse arată ce are deja subiectul.</li>
+<li><strong>Linkuri</strong> — un <strong>🔗</strong> către <strong>web</strong>, către <strong>altă hartă</strong> (și chiar către un subiect anume din ea) sau către
+<strong>alt subiect</strong>. Dă clic pe 🔗 ca să-l urmezi. Restul adreselor stau la <strong>Linkuri suplimentare</strong>. Adresele
+<code>#node=…</code> și <code>#map=…</code> merg și <strong>în note</strong>.</li>
+<li><strong>Legat din alte hărți</strong>, <strong>Trimite la</strong>, <strong>Legat din</strong> — legăturile în ambele sensuri; fiecare rând te duce
+acolo dintr-un clic. <strong>Panoul Relații</strong> le arată pe toate cele din hartă într-o singură listă.</li>
+</ul>
+<h3 id="imagini">Imagini</h3>
+<p><strong>Inserează → Imagine pe nodul selectat…</strong> atașează o imagine nodului. Este micșorată și păstrată în hartă, deci
+merge fără internet și se exportă cu ea. Un nod are o singură imagine: una nouă sau un autocolant o înlocuiește.</p>
+<h3 id="lipire-inteligentă">Lipire inteligentă</h3>
+<p>Cu un subiect selectat (și fără să scrii într-un câmp), <strong>Ctrl+V</strong> recunoaște ce ai în clipboard:</p>
+<ul>
+<li>o <strong>imagine</strong> devine imaginea subiectului;</li>
+<li>un <strong>URL</strong> singur devine un subiect nou, numit după adresă și cu linkul pus (nu se descarcă nimic);</li>
+<li>o <strong>schiță, o listă sau Markdown</strong> devine o ramură întreagă sub selecție. <code>[ ]</code> / <code>[x]</code> devin sarcini de făcut /
+gata, un rând <code>[titlu](url)</code> devine subiect cu link, iar <code>**aldin**</code>, <code>*cursiv*</code> și <code>`cod`</code> se curăță;</li>
+<li>o <strong>selecție din Excel / Sheets</strong> devine câte un subiect pe rând. Cu rând de antet, coloana cu titlul dă numele
+subiectului, coloana <em>Etichete</em> (sau <em>Tags</em>) dă etichetele, iar restul ajung în notă.</li>
+</ul>
+<p>Ramurile copiate din aplicație sunt separate: pentru ele folosește <code>Ctrl+C</code> și <code>Ctrl+Shift+V</code>.</p>
+<h3 id="scurtături-în-timpul-scrierii">Scurtături în timpul scrierii</h3>
+<ul>
+<li><strong><code>/</code> ca prim caracter</strong> deschide un mic <strong>meniu de comenzi</strong>: adaugă copil sau frate, de făcut, gata, termen
+azi, prioritate mare, contur, notă, marcaj. Scrie mai departe ca să filtrezi.</li>
+<li><strong><code>#</code> la început de cuvânt</strong> deschide <strong>alegerea etichetei</strong>: una existentă sau una nouă.</li>
+<li><strong><code>[[</code> sau <code>@</code></strong> caută printre subiectele hărții; alegerea pune numele în text și adaugă linkul.</li>
+</ul>
+<p>Te miști cu ↑ ↓, alegi cu Enter sau Tab, renunți cu Esc.</p>
+<h3 id="text-formatat">Text formatat</h3>
+<p>În timpul editării apare deasupra subiectului o mică <strong>bară de formatare</strong> cu aldin, cursiv, subliniat și culori,
+pentru <em>o parte</em> din text. Selectează întâi caracterele. Textul simplu se păstrează alături, deci structura,
+căutarea și exporturile rămân curate.</p>
+<hr>
+<h2 id="navigare">Navigare</h2>
+<h3 id="calea-subiectului">Calea subiectului</h3>
+<p>O bandă subțire deasupra pânzei arată drumul de la rădăcină (Rădăcină › Ramură › …). Clicul pe un element
+centrează acel strămoș.</p>
+<h3 id="panoul-structură">Panoul Structură</h3>
+<p>Toată harta ca listă indentată, cu subiectele libere la sfârșit. Clicul pe un rând te duce la nod, iar selecția de
+pe pânză derulează lista. <strong>Filtrează structura…</strong> o scurtează. <strong>Dublu clic</strong> redenumește; acolo <strong>Enter</strong>
+confirmă și adaugă un frate, iar <strong>Tab</strong> un copil. <strong>Trage un rând</strong> ca să-l muți sau să-l pui sub altul; de la
+tastatură, <strong>Shift + ↑/↓</strong> reordonează și <strong>Shift + ←/→</strong> schimbă nivelul. Pe ecran tactil, ține apăsat rândul,
+apoi trage-l.</p>
+<h3 id="numerotare-automată">Numerotare automată</h3>
+<p><strong>Numerotarea structurii</strong> pune în fața subiectelor <code>1</code>, <code>1.2</code>, <code>1.2.3</code>… pe pânză, în structură și în exporturi.
+Numerele se calculează din arbore și nu intră în text, deci le poți opri oricând. Stiluri: <strong>zecimal</strong>
+(1, 1.1) sau <strong>schiță</strong> (I, A, 1, a, i).</p>
+<h3 id="indexul-de-marcaje-și-etichete">Indexul de marcaje și etichete</h3>
+<p>Adună toate marcajele și etichetele din hartă, cu numărul și lista subiectelor. Clic pe un subiect ca să ajungi la
+el. Butonul <strong>⧩</strong> pornește direct filtrul după acel marcaj sau acea etichetă.</p>
+<h3 id="filtrul-avansat">Filtrul avansat</h3>
+<p><strong>Estompează</strong> tot ce nu corespunde și păstrează ramurile care duc la rezultate. Combini text (subiect <strong>și</strong>
+notă), marcaje, etichete, <strong>Termen limită</strong>, <strong>Prioritate</strong>, <strong>Finalizare</strong> și <strong>Are relație</strong>; condițiile se
+adună (toate trebuie îndeplinite). Harta nu se modifică: ștergerea filtrului sau închiderea panoului readuce tot.</p>
+<ul>
+<li><strong>Ascunde ce nu corespunde (în loc de estompare)</strong> le ascunde complet.</li>
+<li><strong>Extrage rezultatele într-o hartă nouă</strong> copiază rezultatele și strămoșii lor, fără să atingă originalul.</li>
+<li>Dă filtrului un nume și apasă <strong>Salvează</strong>: apare la <strong>Filtre salvate</strong> și merge pe orice hartă.</li>
+</ul>
+<h3 id="evidențiază-o-ramură">Evidențiază o ramură</h3>
+<p>Selectează un nod și alege <strong>Evidențiază ramura selectată</strong>: ramura și drumul până la rădăcină rămân luminate,
+restul se estompează. <strong>Esc</strong> sau butonul din bandă readuce tot.</p>
+<h3 id="izolează-o-ramură">Izolează o ramură</h3>
+<p><strong>Izolează ramura (restrânge restul)</strong> pliază toate celelalte ramuri și o deschide pe cea selectată. Este o
+modificare obișnuită, pe care o poți anula.</p>
+<h3 id="intră-într-un-subiect">Intră într-un subiect</h3>
+<p><strong>Intră în subiectul selectat</strong> face din el rădăcina temporară a pânzei. Poți edita în continuare; tot ce
+schimbi rămâne în harta întreagă. Ieși cu <strong>Esc</strong> sau mergi la un strămoș din calea subiectului.</p>
+<h3 id="caută-și-înlocuiește">Caută și înlocuiește</h3>
+<p><strong>Ctrl+F</strong> (sau <code>/</code> fără subiect selectat) deschide caseta din colțul din dreapta sus. Harta rămâne vizibilă și
+editabilă. Rezultatele sunt <strong>încercuite</strong> pe măsură ce scrii; <strong>Enter</strong> merge la următorul, <strong>Shift+Enter</strong> la
+anteriorul. <strong>Listează toate</strong> arată fiecare rezultat cu calea lui și un fragment din notă. <strong>Înlocuiește tot</strong>
+schimbă textul în subiecte, în note sau în ambele. <strong>Aa</strong> ține cont de majuscule, <strong><code>.*</code></strong> folosește expresii
+regulate. Ultimele 10 căutări sunt reținute.</p>
+<p>Căutarea se uită în <strong>toate câmpurile</strong>: text, notă, etichete, marcaje, linkuri, explicații, numele
+atașamentelor, resurse. <strong>Diacriticele nu contează</strong>: <code>scoala</code> găsește <code>Școală</code>.</p>
+<p><strong>Operatori</strong> — se scriu în engleză și se pot combina:</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Găsește</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tag:q3</code></td>
+<td>subiecte cu acea etichetă</td>
+</tr>
+<tr>
+<td><code>marker:flag</code> (sau <code>icon:</code>)</td>
+<td>subiecte cu acel marcaj</td>
+</tr>
+<tr>
+<td><code>priority:1</code> (sau <code>p:1</code>)</td>
+<td>prioritatea exactă (1–9)</td>
+</tr>
+<tr>
+<td><code>due:dated</code> / <code>due:overdue</code> / <code>due:soon</code></td>
+<td>are termen / întârziat / în următoarele ~7 zile</td>
+</tr>
+<tr>
+<td><code>due:&lt;2027-01-31</code>, <code>due:&gt;=2027-01-01</code></td>
+<td>termen înainte / începând cu o dată</td>
+</tr>
+<tr>
+<td><code>done:&gt;=50</code></td>
+<td>progres de cel puțin 50%</td>
+</tr>
+<tr>
+<td><code>has:note</code> / <code>has:attachment</code> / <code>has:link</code> / <code>has:task</code> / <code>has:image</code></td>
+<td>are acel câmp</td>
+</tr>
+<tr>
+<td><code>level:2</code>, <code>level:&gt;=2</code>, <code>level:&lt;3</code> (sau <code>depth:</code>)</td>
+<td>adâncimea (rădăcina = 0)</td>
+</tr>
+<tr>
+<td><code>asta OR cealaltă</code></td>
+<td>oricare dintre ele</td>
+</tr>
+<tr>
+<td><code>-termen</code>, <code>-&quot;expresie&quot;</code></td>
+<td>exclude</td>
+</tr>
+<tr>
+<td><code>&quot;expresie exactă&quot;</code></td>
+<td>exact aceste cuvinte</td>
+</tr>
+</tbody></table>
+<p>Dacă nimic nu se potrivește exact, căutarea acceptă și mici greșeli de scriere.</p>
+<h3 id="caută-în-toate-hărțile">Caută în toate hărțile</h3>
+<p>Aceeași căutare, cu aceiași operatori, în toată biblioteca. Fiecare rezultat arată subiectul, calea, un fragment
+din notă și harta. Alege-l și harta se deschide direct acolo.</p>
+<h3 id="înapoi-înainte-și-linkuri-către-un-subiect">Înapoi, înainte și linkuri către un subiect</h3>
+<p><strong>Alt+←</strong> și <strong>Alt+→</strong> te plimbă prin subiectele vizitate, inclusiv între hărți. <strong>Copiază linkul către acest
+subiect</strong> (Mai mult sau Ctrl+K) pune în clipboard o adresă cu <code>?map=…&amp;node=…</code>, care deschide harta exact acolo, în
+același browser.</p>
+<h3 id="vizualizări-salvate">Vizualizări salvate</h3>
+<p><strong>Vizualizare → Salvează vizualizarea curentă…</strong> reține poziția, mărirea, subiectul în care ai intrat și filtrul.
+Se aplică din același meniu; <strong>✕</strong> o șterge. Sunt separate pentru fiecare hartă.</p>
+<h3 id="statistici-și-legendă">Statistici și legendă</h3>
+<p><strong>Statisticile hărții</strong> arată structura (subiecte, adâncime maximă, subiecte libere), sarcinile (câte, câte gata,
+câte întârziate) și conținutul (cuvinte, timp de citire, note, atașamente, etichete, relații).</p>
+<p><strong>Legenda</strong> (meniul Vizualizare) desenează pe pânză o casetă cu marcajele, etichetele și regulile folosite.
+Apare la fel și în exporturile SVG/PNG.</p>
+<h3 id="tabla-kanban">Tabla (Kanban)</h3>
+<p>Arată subiectele sub formă de carduri pe <strong>coloane</strong>, grupate după <strong>etichete</strong>, <strong>prioritate</strong>, un <strong>grup de marcaje</strong> (Stare /
+Dispoziție / Vot) sau <strong>program</strong> (întârziat / azi / săptămâna aceasta / mai târziu). Cardurile arată progresul și
+termenul. <strong>Trage un card în altă coloană</strong> și subiectul își schimbă eticheta, prioritatea, marcajul sau data.
+<strong>Clic pe un card</strong> te duce la subiect. Fiecare coloană are și butonul <strong>+ Adaugă card</strong>: subiectul nou
+primește direct eticheta, marcajul, prioritatea sau data coloanei.</p>
+<p><strong>Calendar.</strong> Din tablă poți alege vederea <strong>Calendar</strong>: luna întreagă cu termenele. Trage un subiect în altă zi ca
+să-i schimbi termenul, dă clic ca să ajungi la el sau folosește <strong>+</strong> pentru unul nou în ziua aceea.</p>
+<h3 id="formatare-condițională">Formatare condițională</h3>
+<p>Panoul de stiluri are <strong>reguli</strong> care colorează singure subiectele. <strong>Când</strong> oferă: are eticheta, are marcajul, este
+finalizat, este întârziat, are termen apropiat, prioritate ≤, textul conține, are atașament, are relație. Fiecare
+condiție se poate inversa cu <strong>NU</strong>, iar <strong>+ condiție ȘI</strong> adaugă altele. O regulă poate aplica <strong>umplere</strong>,
+<strong>chenar</strong>, <strong>marcaj</strong> sau <strong>culoarea ramurii</strong>. Stilul pus de tine pe un subiect are întotdeauna prioritate.</p>
+<p><strong>Stiluri denumite</strong>: aranjezi un subiect, dai stilului un nume și îl aplici oricând, pe orice hartă. Pentru o
+singură dată sunt <strong>Copiază formatul</strong> / <strong>Lipește formatul</strong>. <strong>Colorează automat ramurile</strong> dă fiecărei ramuri
+principale altă culoare din temă.</p>
+<h3 id="restrânge-și-extinde">Restrânge și extinde</h3>
+<p><strong>Restrânge toate ramurile</strong> lasă doar primul nivel, <strong>Extinde toate ramurile</strong> deschide tot. <strong>Arată nivelul
+{n}</strong> arată harta până la o adâncime exactă.</p>
+<h3 id="minihartă-și-mărire">Minihartă și mărire</h3>
+<p>Clicul pe <strong>procentul</strong> din bara de stare deschide meniul de mărire și pornește <strong>miniharta</strong> din colț; în ea, clic
+sau tragere mută pânza. Rotița mouse-ului mărește și micșorează. <strong>Bara de stare</strong> arată numărul de subiecte și câte
+sunt selectate și are comutatorul <strong>Hartă / Structură / Tablă</strong>. Peste vreo 500 de subiecte se desenează doar ce
+e pe ecran, ca harta să rămână fluidă.</p>
+<p><strong>Muți pânza</strong> trăgând de o zonă goală. Pe o hartă aglomerată, <strong>ține bara de spațiu</strong> și trage de oriunde.</p>
+<h3 id="aranjare">Aranjare</h3>
+<ul>
+<li><strong>Ambele părți / Dreapta / Stânga</strong> — harta clasică, pe două părți sau pe una singură.</li>
+<li><strong>Organigramă în jos / în sus</strong> — ierarhie pe verticală.</li>
+<li><strong>Radial</strong> — ramuri în cerc în jurul rădăcinii.</li>
+<li><strong>Cronologie</strong> — primul nivel așezat de la stânga la dreapta.</li>
+<li><strong>Os de pește</strong> — diagrama cauză–efect (Ishikawa).</li>
+<li><strong>Grilă / matrice</strong> — ramurile principale în casete (patru ramuri = 2×2, ca la SWOT).</li>
+<li><strong>Benzi paralele</strong> — fiecare ramură principală pe banda ei.</li>
+<li><strong>Hartă cu acolade</strong> — întregul și părțile lui, unite cu <code>{</code>.</li>
+<li><strong>O singură ramură</strong> — clic dreapta pe ramură și alegi altă aranjare doar pentru ea; varianta implicită o
+readuce la cea a hărții.</li>
+<li><strong>Echilibrul celor două părți</strong> — ramurile se împart singure. Clic dreapta pe o ramură principală o fixează la
+stânga sau la dreapta; comanda de echilibrare din Vizualizare șterge fixările și le împarte din nou.</li>
+<li><strong>🧲 Aranjare liberă (tablă albă)</strong> — <strong>tragi orice subiect oriunde</strong> și rămâne acolo. Bună pentru scheme logice,
+hărți conceptuale și table albe. Când o oprești, revine aranjarea automată, iar pozițiile tale rămân reținute.
+Poți <strong>alinia</strong> 2+ subiecte și <strong>distribui</strong> 3+; la tragere apar <strong>ghidaje</strong>. <strong>Blocarea poziției</strong> (clic dreapta)
+fixează un subiect 🔒.</li>
+<li><strong>Cadre de diagramă</strong> — <strong>ceapă</strong> (inele), <strong>pâlnie</strong> (etape) sau <strong>Venn</strong> (2–3 cercuri) în spatele subiectelor.</li>
+</ul>
+<h3 id="teme">Teme</h3>
+<p><strong>Tema</strong> schimbă toată pânza: luminoasă, întunecată, <strong>Ocean</strong>, <strong>Apus</strong>; exporturile o moștenesc. <strong>Gestionează
+temele…</strong> deschide <strong>designerul de teme</strong>: nume, șase culori de ramuri, fundal, umplerea nodurilor, font, grosime,
+cu previzualizare. Temele tale se pot descărca și importa ca <code>.json</code>. Cele patru incluse nu se modifică.</p>
+<h3 id="setări-aspect-și-accesibilitate">Setări, aspect și accesibilitate</h3>
+<p><strong>Setări</strong> (<code>Ctrl + ,</code>):</p>
+<ul>
+<li><strong>Limbă</strong> — Română sau English.</li>
+<li><strong>Tema aplicației</strong> — <strong>Sistem</strong>, luminoasă sau întunecată, pentru bare, panouri și ferestre. E separată de tema
+pânzei, dar o pânză întunecată întunecă și aplicația.</li>
+<li><strong>Redu animațiile</strong> și <strong>Contrast ridicat</strong> — <strong>Sistem / Activat / Dezactivat</strong>.</li>
+<li><strong>Primii pași</strong> — arată din nou sfaturile de început.</li>
+<li><strong>Fișier de preferințe</strong> — exportă și importă preferințele.</li>
+<li><strong>Date locale</strong> — spațiul folosit și butoane pentru golirea istoricului comenzilor, a ramurilor copiate sau (cu
+confirmare) a <strong>tuturor datelor locale</strong>.</li>
+</ul>
+<p>Cititoarele de ecran primesc contururile, rezumatele, explicațiile și relațiile ca liste ascunse.</p>
+<h3 id="fundalul-pânzei">Fundalul pânzei</h3>
+<p><strong>Culoarea fundalului</strong> și <strong>imaginea de fundal</strong> se aplică <strong>doar hărții curente</strong>, se salvează cu ea și apar în
+toate exporturile. <strong>✕</strong> le elimină.</p>
+<hr>
+<h2 id="relații-contururi-și-explicații">Relații, contururi și explicații</h2>
+<ul>
+<li><strong>Relații</strong> — o săgeată cu etichetă între două subiecte. Clic dreapta pe primul, alegi legarea, apoi dai clic pe
+al doilea. Sau <strong>trage de mânerul rotund</strong> care apare pe marginea subiectului, sau apasă <strong>Ctrl+Shift+L</strong>. Clicul pe
+relație deschide editorul ei: <strong>Presetări</strong> (Săgeată, Întreruptă, Punctată, Groasă, Curbă, Dublă), <strong>etichetă</strong>,
+<strong>direcție</strong>, <strong>culoare</strong>, <strong>grosime</strong>, <strong>stilul liniei</strong>, <strong>curbă</strong>, ștergere. <strong>Dublu clic pe linie</strong> îi
+editează eticheta; <strong>clic dreapta</strong> arată aceleași opțiuni pe scurt.<ul>
+<li><strong>Tipul relației</strong> — <em>se leagă de</em>, <em>depinde de</em>, <em>cauzează</em>, <em>susține</em>, <em>blochează</em>. <strong>Arată etichetele de tip
+pe pânză</strong> le face vizibile. Tipurile pot fi folosite în reguli și în filtrul avansat. Se păstrează în <code>.json</code>.</li>
+<li><strong>Salturi de linie</strong> — unde două relații se intersectează, una sare peste cealaltă printr-un mic arc. Apar și în
+exporturi.</li>
+</ul>
+</li>
+<li><strong>Contururi</strong> — o casetă colorată în jurul unei ramuri: <strong>Grupează ramura (contur)</strong>. Cu 2+ subiecte selectate,
+<strong>Grupează selecția (contur)</strong>. Clic pe margine sau pe nume ca să-l editezi.</li>
+<li><strong>Rezumate</strong> — o <strong>acoladă</strong> cu etichetă lângă ramură. <strong>Dublu clic pe etichetă</strong> o redenumește; golită, dispare.</li>
+<li><strong>Explicații</strong> — un mic balon prins de un nod. Îl adaugi cu clic dreapta, îl editezi cu dublu clic, <strong>×</strong> îl scoate.</li>
+<li><strong>Editare</strong> — clicul pe un contur, un rezumat sau o explicație transformă panoul din dreapta în editorul lui (text,
+<strong>culoare</strong>, ștergere). <strong>Clic dreapta</strong> oferă un meniu scurt, iar la contururi și forma, și stilul liniei.</li>
+<li><strong>Subiecte libere</strong> — subiecte din afara arborelui. Apar la <strong>dublu clic pe un loc gol</strong>, când pui un bilețel, când
+desprinzi o ramură, când lași un link pe pânză sau la import. Au tot ce are un subiect obișnuit: copii, frați,
+note, marcaje, contururi. Trage-l în arbore ca să-l legi.</li>
+<li><strong>Bilețele</strong> — <strong>Inserează → Bilețel</strong>, în șase culori. Culoarea aleasă rămâne cea implicită.</li>
+<li><strong>Forme de fundal</strong> — <strong>Inserează → Forme</strong>: <strong>Dreptunghi</strong>, <strong>Elipsă</strong>, <strong>Săgeată bloc</strong>, <strong>Săgeată în unghi</strong>, în
+spatele subiectelor. Adăugarea uneia trece harta pe aranjare liberă. Tragi de corp ca s-o muți, de <strong>colțuri</strong> ca
+s-o redimensionezi; bara ei schimbă culoarea și tipul sau o șterge.</li>
+<li><strong>Containere</strong> — <strong>Benzi paralele</strong> și <strong>Matrice</strong> își poartă conținutul: când muți containerul, subiectele care au
+centrul în el se mută împreună cu el.</li>
+</ul>
+<hr>
+<h2 id="biblioteca-de-hărți">Biblioteca de hărți</h2>
+<p>Fiecare hartă creată sau importată se păstrează în browser. <strong>Ștergerea</strong> o mută în <strong>Coșul de gunoi</strong>, de unde o
+<strong>restaurezi</strong> sau o <strong>ștergi definitiv</strong> (dispare și istoricul ei). Dacă alte hărți se leagă de ea, ești avertizat.</p>
+<p>Dacă <strong>aceeași hartă e deschisă în două file</strong> de browser, apare un avertisment: una ar putea suprascrie cealaltă.</p>
+<p>Hărțile deschise apar ca <strong>file</strong> sub bara de instrumente; <strong>×</strong> sau clicul din mijloc le închide. Sunt reținute după
+reîncărcare.</p>
+<p><strong>Dosare.</strong> În <strong>Toate hărțile</strong>, <strong>＋ Dosar nou</strong> creează un dosar, iar <strong>⋯ → Mută în dosar…</strong> pune harta în el. O
+hartă stă într-un singur dosar sau în niciunul. <strong>Ștergerea dosarului nu șterge hărțile</strong>: revin la nivelul principal.</p>
+<h3 id="desprinde-o-ramură-unește-o-hartă">Desprinde o ramură, unește o hartă</h3>
+<ul>
+<li><strong>Hartă nouă din acest subiect</strong> — copiază ramura într-o hartă nouă; originalul rămâne neatins.</li>
+<li><strong>Inserează harta ca ramură: …</strong> — aduce altă hartă întreagă sub subiectul selectat.</li>
+</ul>
+<h3 id="copierea-unei-ramuri-între-hărți">Copierea unei ramuri între hărți</h3>
+<p>Copiază ramura (clic dreapta sau <strong>Ctrl+C</strong>), treci la altă hartă și lipește-o unde vrei (<strong>Ctrl+Shift+V</strong>). Fără
+subiect-țintă, devine subiect liber. O poți lipi de câte ori vrei.</p>
+<h3 id="oglindirea-altor-hărți">Oglindirea altor hărți</h3>
+<p>O oglindire ține un nod la fel cu altă hartă. Selectează nodul, alege harta-sursă din <strong>Inserează → Oglindire</strong>, apoi
+<strong>Reîmprospătează toate oglindirile</strong>: copiii nodului devin o copie a ramurilor din sursă. Nodul are semnul <strong>⤵</strong>.
+Copiii se înlocuiesc la fiecare reîmprospătare, deci editează <strong>harta-sursă</strong>. <strong>— Dezleagă</strong> oprește oglindirea.</p>
+<h3 id="șabloane">Șabloane</h3>
+<p><strong>+ Nou…</strong> oferă structuri de pornire: hartă goală, brainstorming, SWOT, plan de proiect, 5 de ce, decizie,
+retrospectivă, note de ședință, pre-mortem, PESTLE, os de pește, OKR, plan de eseu, plan de prezentare, Lean Canvas
+și persona.</p>
+<h3 id="exemple">Exemple</h3>
+<p>Tot în <strong>+ Nou…</strong> sunt 20 de hărți <strong>gata lucrate</strong>: plan de lansare, note de ședință, jurnal de decizii, OKR
+trimestriale, retrospectivă, SWOT, schemă logică, hartă conceptuală, tablă albă, diagrame ceapă / pâlnie / Venn,
+procedură pentru incidente, GTD, plan de prezentare, hartă de cunoștințe, hartă de studiu, plan de călătorie și un
+atlas de hărți legate. La deschidere primești o copie pe care o poți modifica.</p>
+<hr>
+<h2 id="lucrul-cu-fișiere">Lucrul cu fișiere</h2>
+<p>Hărțile se salvează singure în browser, dar poți ține o hartă și ca <strong>fișier pe disc</strong>. Formatul propriu este
+<strong><code>.mmst</code></strong> (același conținut fără pierderi ca <code>.json</code>).</p>
+<p>În <strong>Mai mult → Fișier</strong> sau din <strong>Ctrl+K</strong>:</p>
+<ul>
+<li><strong>Deschide fișier…</strong> (<code>Ctrl+O</code>) — un <code>.mmst</code>, <code>.json</code> sau un <code>.mmap</code> din MindManager</li>
+<li><strong>Deschide recente</strong> — ultimele fișiere deschise (cel mult 8)</li>
+<li><strong>Salvează în fișier</strong> (<code>Ctrl+S</code>) — în fișierul legat, fără fereastră; prima dată întreabă unde</li>
+<li><strong>Salvează ca…</strong> (<code>Ctrl+Shift+S</code>) — alt fișier sau alt loc</li>
+</ul>
+<p>După ce harta e legată de un fișier, modificările <strong>se salvează automat și în el</strong>. Un <strong>●</strong> în titlu arată că
+fișierul e puțin în urmă. Dacă fișierul <strong>s-a schimbat pe disc</strong> între timp, salvarea automată se oprește și ești
+întrebat înainte de suprascriere.</p>
+<blockquote>
+<p><strong>Ce browser?</strong> Salvarea în același fișier merge în <strong>Chrome, Edge și alte browsere Chromium, pe calculator</strong>. În
+Firefox, Safari, pe telefon sau într-o aplicație locală care nu oferă acces la fișiere, <strong>Salvează</strong> descarcă un
+<code>.mmst</code>, iar <strong>Deschide</strong> folosește fereastra obișnuită. Hărțile rămân oricum salvate în browser.</p>
+</blockquote>
+<blockquote>
+<p><strong>Unde stau datele.</strong> Biblioteca aparține browserului (sau aplicației) în care ai deschis <code>index.html</code>. Alt browser
+nu o vede, iar ștergerea datelor de navigare o poate șterge. Fă din când în când o
+<a href="#copie-de-siguran%C8%9B%C4%83-%C8%99i-restaurare">copie de siguranță</a>.</p>
+</blockquote>
+<h3 id="fișiere-mindmanager-mmap">Fișiere MindManager (<code>.mmap</code>)</h3>
+<p>Deschiderea unui <code>.mmap</code> îl <strong>importă</strong>: subiecte, note, etichete, marcaje, text formatat, linkuri, imagini,
+atașamente, relații, contururi, explicații, fundal, date și priorități, culori, fonturi și forme puse explicit. Se
+pierd stilurile moștenite din temă, acoladele de rezumat și imaginile vectoriale EMF/WMF fără variantă obișnuită;
+mesajul de import spune ce s-a pierdut. Harta <strong>nu</strong> rămâne legată de <code>.mmap</code>: salveaz-o ca <code>.mmst</code> sau folosește
+exportul <code>.mmap</code>.</p>
+<hr>
+<h2 id="import">Import</h2>
+<h3 id="lipește-text--hartă">Lipește text → hartă</h3>
+<p><strong>Lipește text → subiecte</strong> transformă o schiță, o listă sau Markdown în hartă. Contează <strong>indentarea</strong> sau
+nivelurile <strong><code>#</code></strong>; sunt recunoscute <code>-</code>, <code>*</code>, <code>+</code>, <code>•</code> și numerotarea <code>1.</code>. Rezultatul devine hartă nouă sau se
+adaugă sub subiectul selectat.</p>
+<h3 id="notare-rapidă">Notare rapidă</h3>
+<ul>
+<li><strong>Adăugare rapidă</strong> — scrii în casetă, <strong>Enter</strong>, și subiectul apare sub cel selectat; caseta rămâne activă.
+Mai multe rânduri lipite devin o ramură întreagă.</li>
+<li><strong>📥 Inbox</strong> — un loc pentru gânduri, comun tuturor hărților. <strong>→ hartă</strong> pune gândul pe harta curentă.</li>
+<li><strong>Lasă un link pe pânză</strong> — devine subiect liber cu link (linkurile nesigure sunt refuzate).</li>
+<li><strong>⏱ Cronometru</strong> — câte minute vrei tu; sună la final (clopoțelul oprește sunetul).</li>
+<li><strong>Fragmente de hartă</strong> — structuri mici, gata făcute, sub subiectul selectat. La fel, orice <strong>șablon</strong>.</li>
+</ul>
+<h3 id="deschide-fișiere">Deschide fișiere</h3>
+<p>Poți alege mai multe deodată; fiecare devine o hartă:</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Observații</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.mmst</code> / <code>.json</code></td>
+<td>Hartă MindMap Studio, <strong>fără pierderi</strong></td>
+</tr>
+<tr>
+<td><code>.mmap</code></td>
+<td>MindManager — vezi mai sus</td>
+</tr>
+<tr>
+<td><code>.md</code> / <code>.markdown</code></td>
+<td>Titluri <code>#</code> și liste imbricate; și fișiere Markmap</td>
+</tr>
+<tr>
+<td><code>.txt</code></td>
+<td>Schiță cu indentare</td>
+</tr>
+<tr>
+<td><code>.csv</code> / <code>.tsv</code></td>
+<td>Tabel cu virgulă, punct și virgulă sau tab</td>
+</tr>
+<tr>
+<td><code>.html</code></td>
+<td>Titlurile și listele paginii</td>
+</tr>
+<tr>
+<td><code>.opml</code></td>
+<td>Structură OPML (Freeplane, OmniOutliner, Workflowy…)</td>
+</tr>
+<tr>
+<td><code>.mm</code></td>
+<td>FreeMind / Freeplane — subiecte, linkuri, note, ramuri pliate</td>
+</tr>
+<tr>
+<td><code>.mmd</code> / <code>.mermaid</code></td>
+<td>Text Mermaid <code>mindmap</code></td>
+</tr>
+<tr>
+<td><code>.xmind</code></td>
+<td>XMind — subiecte, note, linkuri, etichete, explicații</td>
+</tr>
+<tr>
+<td><code>.smmx</code></td>
+<td>SimpleMind — subiecte, note, linkuri, relații</td>
+</tr>
+<tr>
+<td><code>.itmz</code></td>
+<td>iThoughts — subiecte, note, linkuri, relații, subiecte libere</td>
+</tr>
+<tr>
+<td><code>.mind</code></td>
+<td>MindMeister — subiecte, note, linkuri</td>
+</tr>
+<tr>
+<td><code>.mup</code></td>
+<td>MindMup</td>
+</tr>
+<tr>
+<td><code>.textpack</code></td>
+<td>TextBundle / TextPack (Bear, Ulysses, iA Writer)</td>
+</tr>
+<tr>
+<td><code>.docx</code></td>
+<td>Word — titluri, liste, indentare și tabele</td>
+</tr>
+<tr>
+<td><code>.xlsx</code></td>
+<td>Excel — foaie indentată: prima coloană completată dă adâncimea, restul devine notă</td>
+</tr>
+</tbody></table>
+<h3 id="istoricul-versiunilor">Istoricul versiunilor</h3>
+<p>Versiunile hărții, cele mai noi primele. Se salvează <strong>automat</strong> la câteva minute de editare și la cerere cu
+<strong>Salvează versiunea acum</strong>. <strong>Restaurează</strong> revine la o versiune; starea curentă se păstrează întâi, deci poți
+reveni. Se țin cel mult 30 pe hartă.</p>
+<p><strong>▶ Redă cronologia</strong> arată cum a crescut harta, versiune cu versiune. Nu schimbă nimic până nu alegi restaurarea.
+Are nevoie de cel puțin două versiuni.</p>
+<h3 id="copie-de-siguranță-și-restaurare">Copie de siguranță și restaurare</h3>
+<p><strong>Copie de siguranță a bibliotecii</strong> salvează <strong>toate</strong> hărțile într-un singur <code>mindmap-library.json</code>. Pentru
+restaurare, deschide sau importă acel fișier. Tot așa muți biblioteca pe alt calculator.</p>
+<hr>
+<h2 id="export">Export</h2>
+<p>În formatele cu o singură structură, subiectele libere apar la sfârșit, sub o ramură proprie.</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Rezultat</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.json</code></td>
+<td>Format propriu, <strong>fără pierderi</strong></td>
+</tr>
+<tr>
+<td><code>.md</code></td>
+<td>Schiță Markdown</td>
+</tr>
+<tr>
+<td><code>.opml</code></td>
+<td>Structură OPML</td>
+</tr>
+<tr>
+<td><code>.mm</code></td>
+<td>FreeMind / Freeplane</td>
+</tr>
+<tr>
+<td><code>.mmd</code></td>
+<td>Text Mermaid <code>mindmap</code></td>
+</tr>
+<tr>
+<td><code>.xmind</code></td>
+<td>XMind 2020+</td>
+</tr>
+<tr>
+<td><code>.smmx</code></td>
+<td>SimpleMind</td>
+</tr>
+<tr>
+<td><code>.mmap</code></td>
+<td>MindManager — subiecte, note, linkuri, marcaje, etichete, sarcini, imagini, relații</td>
+</tr>
+<tr>
+<td><code>.png</code> / <code>.svg</code></td>
+<td>Imaginea hărții; PNG și în variantele @2×, @4× și transparent</td>
+</tr>
+<tr>
+<td><code>.html</code> (de sine stătător)</td>
+<td>Un singur fișier cu harta ca imagine</td>
+</tr>
+<tr>
+<td><code>.html</code> (interactiv)</td>
+<td>Harta cu mărire și deplasare, plus o structură pliabilă în care se poate căuta</td>
+</tr>
+<tr>
+<td><code>.html</code> (diapozitive)</td>
+<td>Prezentare care merge singură în orice browser; <strong>N</strong> arată notele de vorbitor</td>
+</tr>
+<tr>
+<td><code>.docx</code></td>
+<td>Document Word cu structura indentată</td>
+</tr>
+<tr>
+<td><code>.pptx</code></td>
+<td>PowerPoint — o privire de ansamblu, apoi câte un diapozitiv pe ramură, cu note de vorbitor</td>
+</tr>
+<tr>
+<td><code>.xlsx</code></td>
+<td>Excel — câte o coloană pe nivel, plus notele</td>
+</tr>
+<tr>
+<td><code>.pdf</code></td>
+<td>Cât harta, A4 pe lat, Letter pe înalt sau prin fereastra de tipărire</td>
+</tr>
+<tr>
+<td><code>.ics</code></td>
+<td>Subiectele cu date, pentru Outlook, Google Calendar și altele</td>
+</tr>
+</tbody></table>
+<p>În clipboard: <strong>structura</strong> ca Markdown, <strong>imaginea</strong> hărții ca PNG și <strong>tabelul</strong> (TSV) pentru Excel sau Sheets.</p>
+<p><strong>O singură ramură.</strong> Clic dreapta pe un subiect cu copii sau <strong>Exportă ramura selectată…</strong> din Ctrl+K: PNG, SVG,
+HTML, PDF, <code>.json</code> sau Markdown.</p>
+<hr>
+<h2 id="modul-prezentare">Modul prezentare</h2>
+<p><strong>Prezintă</strong> deschide pe tot ecranul un diapozitiv de ansamblu, apoi câte unul pe ramură. Te miști cu <strong>săgețile</strong>,
+<strong>Page Up / Page Down</strong> (deci și cu o telecomandă de prezentări), <strong>Space</strong>, <strong>Home</strong>, <strong>End</strong>; ieși cu <strong>Esc</strong>.
+<strong>B</strong> pune un ecran negru, <strong>W</strong> unul alb. În subsol este un <strong>ceas</strong> cu pauză și resetare.</p>
+<h3 id="modul-prezentator">Modul prezentator</h3>
+<p><strong>P</strong> arată o coloană doar pentru tine:</p>
+<ul>
+<li><strong>Note de vorbitor</strong> — nota ramurii curente;</li>
+<li><strong>Urmează</strong> — titlul diapozitivului următor;</li>
+<li><strong>agenda</strong> — toate diapozitivele, cu poziția curentă; clic ca să sari la unul;</li>
+<li><strong>Cronometru</strong> — un <strong>timp alocat</strong> în trepte de 5 minute: verde cât ești în timp, galben în ultimii 20%, roșu
+după depășire.</li>
+</ul>
+<p>Este pe același ecran: cine îți vede ecranul vede și coloana. Apasă din nou <strong>P</strong> ca s-o ascunzi.</p>
+<h3 id="diapozitive-personalizate">Diapozitive personalizate</h3>
+<p>Panoul <strong>Diapozitive</strong> din <strong>Panouri</strong> îți lasă să alegi ce subiecte intră în prezentare, în ce ordine și cu ce note.
+<strong>Restaurează prezentarea implicită</strong> revine la câte unul pe ramură.</p>
+<h3 id="tur-ghidat">Tur ghidat</h3>
+<p><strong>Vizualizare → Tur ghidat (parcurge subiectele)</strong> trece prin subiecte direct pe pânză și estompează restul. <strong>← / →</strong>
+schimbă subiectul, nota apare dedesubt, <strong>🎬</strong> animă apropierea de fiecare ramură, <strong>Esc</strong> iese.</p>
+<hr>
+<h2 id="comenzi-rapide">Comenzi rapide</h2>
+<table>
+<thead>
+<tr>
+<th>Taste</th>
+<th>Acțiune</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Enter</td>
+<td>Adaugă un frate</td>
+</tr>
+<tr>
+<td>Tab / Ctrl+Enter</td>
+<td>Adaugă un copil</td>
+</tr>
+<tr>
+<td>Shift+Tab</td>
+<td>Urcă un nivel</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>Șterge subiectul cu ramura lui (sau toată selecția)</td>
+</tr>
+<tr>
+<td>O literă (cu subiect selectat)</td>
+<td>Editează, înlocuind textul</td>
+</tr>
+<tr>
+<td>F2 / dublu clic</td>
+<td>Editează, păstrând textul</td>
+</tr>
+<tr>
+<td>Ctrl+B / I / U (la editare)</td>
+<td>Aldin / cursiv / subliniat</td>
+</tr>
+<tr>
+<td>Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y</td>
+<td>Anulează / refă</td>
+</tr>
+<tr>
+<td>Ctrl+C / Ctrl+Shift+V / Ctrl+D</td>
+<td>Copiază ramura / lipește sub selecție / duplică</td>
+</tr>
+<tr>
+<td>Ctrl+V (cu subiect selectat)</td>
+<td>Lipire inteligentă</td>
+</tr>
+<tr>
+<td>Săgeți</td>
+<td>Mută selecția</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+↑ / ↓</td>
+<td>Mută subiectul mai sus / mai jos</td>
+</tr>
+<tr>
+<td>Alt+Shift+← / →</td>
+<td>Urcă / coboară un nivel</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+1…9</td>
+<td>Prioritatea sarcinii</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+L</td>
+<td>Începe o relație</td>
+</tr>
+<tr>
+<td>Ctrl + + / − / 0</td>
+<td>Mărește / micșorează / 100%</td>
+</tr>
+<tr>
+<td>Shift+1 / Shift+2</td>
+<td>Încadrează harta / selecția</td>
+</tr>
+<tr>
+<td>Alt+← / Alt+→</td>
+<td>Înapoi / înainte</td>
+</tr>
+<tr>
+<td>Ctrl+K</td>
+<td>Paleta de comenzi</td>
+</tr>
+<tr>
+<td>Ctrl+F sau <code>/</code></td>
+<td>Caută și înlocuiește</td>
+</tr>
+<tr>
+<td>Enter / Shift+Enter (în căutare)</td>
+<td>Rezultatul următor / anterior</td>
+</tr>
+<tr>
+<td>Ctrl+O / Ctrl+S / Ctrl+Shift+S</td>
+<td>Deschide / salvează / salvează ca</td>
+</tr>
+<tr>
+<td>Ctrl + <code>,</code></td>
+<td>Setări</td>
+</tr>
+<tr>
+<td>P / B / W (în prezentare)</td>
+<td>Modul prezentator / ecran negru / ecran alb</td>
+</tr>
+</tbody></table>
+<p>Pe Mac, în loc de Ctrl folosești ⌘. Aceeași listă se deschide în aplicație din butonul <strong>?</strong> sau din Ctrl+K.</p>
+<h3 id="pe-pânză">Pe pânză</h3>
+<ul>
+<li><strong>Adaugă cu mouse-ul</strong> — treci peste un subiect și apar butoanele <strong>＋</strong> pentru copil și frate.</li>
+<li><strong>Mișcă-te</strong> — trage de fundal, rotița mărește, dublu clic pe un loc gol pune un subiect liber.</li>
+<li><strong>Schimbă părintele</strong> — trage un subiect peste altul; ținta se luminează înainte să-l lași.</li>
+<li><strong>Șterge fără grijă</strong> — ștergerea e imediată și se poate anula.</li>
+</ul>
+<hr>
+<h2 id="ce-nu-face">Ce nu face</h2>
+<p>MindMap Studio e pentru <strong>brainstorming, organizarea cunoștințelor și prezentare</strong>. Nu are diagrame Gantt, dependențe
+sau resurse și nici lucru simultan în echipă sau sincronizare în cloud. Cartea <em>Thinking in Maps</em>, fișierele de
+licență și pagina de atribuiri rămân în engleză, limba în care au fost publicate.</p>
+
+<footer>Generat din <code>USER_GUIDE.ro.md</code>.</footer>
+</main>
+</body>
+</html>

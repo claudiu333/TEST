@@ -1,0 +1,48 @@
+PREZENTĂRI SLIDEV — LICENȚE
+===========================
+
+Editorul de prezentări din planificator este Slidev, adaptat să meargă fără server și fără
+internet (un singur fișier: prezentari-slidev.js). Componentele principale și licențele lor:
+
+- Slidev (sli.dev) ...................... MIT, © Anthony Fu și contribuitorii Slidev
+- Teme @slidev/theme-default și seriph .. MIT, © Anthony Fu
+- Vue, Vue Router ....................... MIT, © Evan You și contribuitorii Vue
+- VueUse, UnoCSS ........................ MIT, © Anthony Fu
+- Mermaid (diagrame) .................... MIT, © Knut Sveidqvist și contribuitorii
+- Shiki (colorarea codului) ............. MIT, © Pine Wu, Anthony Fu
+- KaTeX (formule) ....................... MIT, © Khan Academy
+- PptxGenJS, anime.js, drauu, fitty, floating-vue, file-saver, lz-string, RecordRTC .... MIT
+- yaml .................................. ISC
+- Fuse.js ............................... Apache-2.0
+- PlantUML (@plantuml/core) ............. licența proiectului PlantUML (plantuml.com/license)
+- Pictograme Iconify: Carbon (Apache-2.0), Material Design Icons (Apache-2.0),
+  Phosphor (MIT), Remix Icon (licența Remix Icon), SVG Spinners (MIT), VSCode Icons (MIT)
+- Fonturi: Fira Code, Nunito Sans, PT Mono, PT Serif ..... SIL Open Font License 1.1
+
+Arhiva primită (slidev-offline.zip) conține și sursele folosite la construire
+(folderul sursa-build), pentru cine vrea să refacă fișierul.
+
+------------------------------------------------------------
+Textul licenței MIT (Slidev):
+
+MIT License
+
+Copyright (c) 2020-present Anthony Fu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

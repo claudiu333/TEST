@@ -1,9 +1,12 @@
 PLANIFICATOR — SPAȚIU COMUN PE FOLDER DE REȚEA (fără server, fără instalare)
 
 1. Copiază toate fișierele din arhivă (index.html, atelier-pdf.js, unelte-pdf-ocr.js, jocuri-tic80.js,
-   aventura-birou.js și fișierele .txt) în același folder de pe discul partajat, de exemplu X:\Planificator.
+   aventura-birou.js, prezentari-slidev.js, infografice.js, mindmap-studio.js, folderul mindmap-resurse
+   și fișierele .txt) în același folder de pe discul partajat, de exemplu X:\Planificator.
    atelier-pdf.js și unelte-pdf-ocr.js sunt pentru Atelier PDF, jocuri-tic80.js pentru jocurile TIC-80,
-   aventura-birou.js pentru Aventura la birou.
+   aventura-birou.js pentru Aventura la birou, prezentari-slidev.js pentru Prezentări Slidev,
+   infografice.js pentru Infografice, iar mindmap-studio.js și folderul mindmap-resurse pentru
+   Mindmap Studio. Fiecare se încarcă doar când deschizi instrumentul respectiv.
    Nu deschide fișierul din Desktop sau din arhiva descărcată: trebuie să fie pe folderul comun.
 2. Deschide index.html cu Google Chrome sau Microsoft Edge (nu cu Firefox).
 3. Prima dată alegi folderul comun („Alege folderul comun”). Toți trebuie să aibă drept de scriere.
@@ -24,7 +27,54 @@ DESIGN ȘI MOD ZI / NOAPTE
   săgețile schimbă săptămâna), iar „Activitate” arată cât s-a finalizat din taskurile cu termen săptămâna aceasta.
   Ambele țin cont de filtrul din dreapta sus: Ale mele / Echipele mele / Toate.
 
-FUNCȚII NOI (versiunea aceasta) — EDITOR CANVAS (INSTRUMENTE UTILE)
+FUNCȚII NOI (versiunea aceasta) — PREZENTĂRI SLIDEV, INFOGRAFICE ȘI MINDMAP STUDIO (INSTRUMENTE UTILE)
+În „Instrumente utile” sunt trei instrumente noi. Toate merg fără internet și, ca celelalte, își
+salvează documentele în folderul comun („Salvează în folderul comun” sau Ctrl+S), pentru toată echipa.
+Documentele se pot redeschide, redenumi, arhiva sau șterge (merg în coșul de gunoi). Dacă închizi un
+instrument cu modificări nesalvate în folderul comun, planificatorul te întreabă înainte.
+
+📽️ PREZENTĂRI SLIDEV (fișierul prezentari-slidev.js)
+- Prezentări scrise în Markdown: scrii textul, iar slide-urile arată profesionist. „Prezentare nouă”
+  pornește de la un exemplu în română, care arată cum se scrie (titlu, liste care apar la clic,
+  două coloane, diagramă, tabel, note pentru prezentator).
+- În bara de jos (apare când miști mouse-ul), foaia cu creion („Show editor”) deschide lângă
+  slide textul slide-ului curent; butonul cu folderul („Proiect și fișiere”) deschide toată
+  prezentarea și fișierele ei (poți adăuga imagini, care se salvează împreună cu prezentarea).
+  Butoanele din bara lui Slidev au explicațiile în engleză.
+- Ai teme, aranjări gata făcute, animații la clic, tranziții, cod colorat, diagrame Mermaid și
+  PlantUML, formule, pictograme, desen peste slide, prezentare pe tot ecranul. Din panoul cu
+  folderul poți descărca prezentarea ca un singur fișier HTML (merge oriunde) sau ca arhivă ZIP.
+- Lista din planificator arată numele și numărul de slide-uri. Numele se ia din „title:” de la
+  începutul prezentării; îl poți schimba și cu „Redenumește”.
+- În planificator, modul prezentator (fereastra separată cu notele) nu este disponibil; notele se
+  văd în editorul de text. Prezentarea pe tot ecranul merge.
+
+📊 INFOGRAFICE (fișierul infografice.js)
+- „Infografic nou” deschide galeria cu peste 250 de șabloane: liste, etape, cronologii, piramide,
+  comparații, SWOT, ierarhii, organigrame, grafice. Poți porni și de la un text lipit („Pornește
+  de la un text”) sau de la o pagină goală.
+- Completezi titlul și elementele într-un formular (sau ca text, în fila „Cod”) ori dai dublu clic
+  pe un text direct pe desen. Alegi pictograme, ilustrații, emoji sau imaginile tale, teme și culori.
+- „Descarcă” exportă infograficul ca PNG sau SVG. Numele se schimbă din câmpul de sus.
+- În listă apare o previzualizare. Infograficele stau numai în folderul comun (nu și în browser).
+
+🧠 MINDMAP STUDIO (fișierul mindmap-studio.js și folderul mindmap-resurse)
+- Hărți mentale pentru brainstorming și planificare: ramuri, legături, grupări, rezumate, note,
+  imagini, sarcini cu termene și priorități, vederi Kanban și calendar, cronometru de brainstorming,
+  mai multe aranjări (hartă, organigramă, cronologie, os de pește, grilă). Pornești de la o hartă
+  nouă, de la un șablon, de la un exemplu sau importi FreeMind, MindManager, XMind, OPML, Markdown.
+- Poți avea mai multe hărți deschise în file; fiecare se salvează separat în folderul comun.
+  Lista arată numele și numărul de subiecte.
+- Mindmap Studio păstrează și o copie a hărților în browserul tău („Salvat local”), ca să nu pierzi
+  nimic dacă închizi fereastra; pentru echipă contează doar ce salvezi în folderul comun.
+- Ghidul de utilizare și cartea „Thinking in Maps” (PDF, EPUB) se deschid din aplicație și stau în
+  folderul mindmap-resurse, lângă index.html.
+
+Licențe: Slidev (MIT) — LICENTE-SLIDEV.txt; AntV Infographic (MIT) și componentele lui —
+LICENTE-INFOGRAFICE.txt; Mindmap Studio (Apache 2.0) și cartea lui — mindmap-resurse/LICENSE.txt,
+LICENSE-BOOK.txt și NOTICE.md. Toate se pot descărca și din butonul „Fișiere” al fiecărui instrument.
+
+FUNCȚII NOI (versiunea 11) — EDITOR CANVAS (INSTRUMENTE UTILE)
 - În „Instrumente utile” este un instrument nou, „🎨 Editor Canvas”: creezi afișe, invitații,
   diplome, anunțuri, postări, coperți, calendare, liste, planuri și prezentări, pornind de la
   șabloane gata făcute sau de la o pagină goală. Merge fără internet; designurile nu pleacă nicăieri.
