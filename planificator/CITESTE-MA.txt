@@ -27,7 +27,29 @@ DESIGN ȘI MOD ZI / NOAPTE
   săgețile schimbă săptămâna), iar „Activitate” arată cât s-a finalizat din taskurile cu termen săptămâna aceasta.
   Ambele țin cont de filtrul din dreapta sus: Ale mele / Echipele mele / Toate.
 
-FUNCȚII NOI (versiunea aceasta) — IDEI DE ÎMBUNĂTĂȚIRE, DASHBOARD MAI SIMPLU, EVALUĂRI ÎN PROFIL
+FUNCȚII NOI (versiunea aceasta) — AVATARE BUFNIȚE ȘI SUPER-ADMINISTRATOR (CLAUDIU)
+🦉 AVATARE BUFNIȚE
+- Profilul meu → clic pe avatar → Galerie → „🦉 Bufnițe”: 17 bufnițe, fiecare decupată separat.
+  Alegi una, apeși Salvează și apare peste tot (meniu, echipă, taskuri, chat).
+
+👑 SUPER-ADMINISTRATOR: CLAUDIU
+- Claudiu poate modifica și șterge orice: idei, sfaturi, documente, comentarii, coșul de gunoi,
+  evaluări etc. Excepție: notițele personale și preferințele personale ale fiecăruia rămân private.
+  Dreptul e legat de contul lui Claudiu (ID fix), nu de nume: altcineva nu-l poate obține
+  redenumindu-se „Claudiu”.
+- Doar Claudiu vede butonul „✏️ Editează aplicația” (jos, în dreapta). În modul editare:
+  • clic pe ORICE text (titluri, butoane, file, etichete, texte din ferestre) → îl redenumești,
+    peste tot sau doar pe pagina respectivă, ori ascunzi elementul / tot blocul / secțiunea;
+  • „☰ Editează meniul”: redenumește, mută (▲▼), ascunde sau adaugă elemente noi în meniu
+    (spre o pagină din aplicație sau spre o adresă web);
+  • „📝 Modificări”: lista tuturor schimbărilor, cu anulare una câte una sau „Resetează tot”;
+  • meniul din stânga funcționează normal; Ctrl+clic folosește aplicația fără să editezi
+    (de exemplu ca să deschizi o fereastră și apoi să-i editezi textele).
+- Modificările se salvează în folderul comun și apar pentru toată lumea în câteva secunde.
+- Textele care se schimbă singure (ex. „Bună seara, Claudiu”, numere) se pot redenumi doar exact
+  cum apar în acel moment; pentru ele e mai sigură ascunderea.
+
+FUNCȚII NOI (versiunea 13) — IDEI DE ÎMBUNĂTĂȚIRE, DASHBOARD MAI SIMPLU, EVALUĂRI ÎN PROFIL
 💡 IDEI DE ÎMBUNĂTĂȚIRE (meniu nou)
 - Oricine scrie liber, ca text, ce ar îmbunătăți. Totul este anonim: numele autorului nu se salvează
   nicăieri în planificator — nici la idei, nici la aprecieri („Îmi place”), nici la comentarii.
